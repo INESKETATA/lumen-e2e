@@ -1,0 +1,488 @@
+{
+ "records": [
+  {
+   "journey": "J04",
+   "file": "test_J04.py",
+   "rounds": [
+    {
+     "round": 0,
+     "verdict": "TEST_OBSOLETE",
+     "passed_rc": true,
+     "confidence": 0.97,
+     "root_cause": "Le bouton \"Rechercher\" n'existe plus ; le champ de recherche possède maintenant le libellé \"Rechercher dans le catalogue\" et la recherche se déclenche à la frappe de la touche Entrée.",
+     "changes": [
+      "Remplacer le sélecteur du bouton de recherche par le champ de recherche identifié par son libellé \"Rechercher dans le catalogue\".",
+      "Après le remplissage du champ, déclencher la recherche avec .press(\"Enter\") au lieu de cliquer sur un bouton."
+     ],
+     "static_ok": true,
+     "robustness": 0.938,
+     "error": ""
+    }
+   ],
+   "final_verdict": "TEST_OBSOLETE"
+  },
+  {
+   "journey": "J06",
+   "file": "test_J06.py",
+   "rounds": [
+    {
+     "round": 0,
+     "verdict": "TEST_OBSOLETE",
+     "passed_rc": false,
+     "confidence": 0.97,
+     "root_cause": "Le libellé du bouton d'ajout a changé de « Ajouter au panier » à « Ajouter à mon panier » et le lien du panier utilise désormais le test‑id « header-cart », ce qui rend le sélecteur précédent introuvable.",
+     "changes": [
+      "Remplacer le sélecteur du bouton d'ajout par get_by_role('button', name='Ajouter à mon panier')",
+      "Utiliser le nouveau test‑id 'header-cart' pour le compteur et le lien du panier",
+      "Adapter l'assertion du compteur du panier à la nouvelle représentation texte \"🛒 2\""
+     ],
+     "static_ok": true,
+     "robustness": 0.871,
+     "error": "Ligne du test en échec : expect(page.get_by_text(re.compile(r\"Produit ajouté au panier\", re.I))).to_be_visible()   (test_J06.py, ligne 19)\n       AssertionError: Locator expected to be visible\n       Actual value: None\n       Error: element(s) not found\n       Call log:\n         - Expect \"to_be_visible\" get_by_text(re.compile(r\"Produit ajouté au panier\", re.IGNORECASE)) with timeout 7000ms\n         - waiting for get_by_text(re.compile(r\"Produit ajouté au panier\", re.IGNORECASE))\n       Aria snapshot:\n       - banner:\n         - link \"NovaShop\":\n           - /url: /products\n         - navigation \"Menu\":\n           - link \"Catalogue\":\n             - /url: /products\n           - link \"Connexion\":\n             - /url: /login\n           - link \"Voir le panier, 2 articles\":\n             - /url: /cart\n             - text: 🛒 2\n       - main:\n         - link \"← Retour au catalogue\":\n         - text: Informatique\n         - heading \"Clavier mécanique K2\" [level=1]\n         - paragraph: 249,00 TND\n         - paragraph: Clavier mécanique sans fil, switches rouges.\n         - text: Quantité\n         - spinbutton \"Quantité\": \"2\"\n         - button \"Ajouter à mon panier\"\n       - contentinfo: NovaShop — application de démonstration (v2)"
+    },
+    {
+     "round": 1,
+     "verdict": "APP_BUG",
+     "passed_rc": false,
+     "confidence": 0.93,
+     "root_cause": "Après le clic sur « Ajouter à mon panier », l'application ne montre plus le message de confirmation « Produit ajouté au panier », ce qui indique une régression du feedback utilisateur.",
+     "changes": [
+      "Aucun changement fonctionnel n'est apporté aux assertions métier ; le test conserve la vérification de la présence du texte de confirmation.",
+      "Les sélecteurs déjà conformes à la nouvelle interface (bouton « Ajouter à mon panier », test‑id « header-cart ») sont conservés."
+     ],
+     "static_ok": true,
+     "robustness": 0.871,
+     "error": "Ligne du test en échec : expect(page.get_by_text(re.compile(r\"Produit ajouté au panier\", re.I))).to_be_visible()   (test_J06.py, ligne 19)\n       AssertionError: Locator expected to be visible\n       Actual value: None\n       Error: element(s) not found\n       Call log:\n         - Expect \"to_be_visible\" get_by_text(re.compile(r\"Produit ajouté au panier\", re.IGNORECASE)) with timeout 7000ms\n         - waiting for get_by_text(re.compile(r\"Produit ajouté au panier\", re.IGNORECASE))\n       Aria snapshot:\n       - banner:\n         - link \"NovaShop\":\n           - /url: /products\n         - navigation \"Menu\":\n           - link \"Catalogue\":\n             - /url: /products\n           - link \"Connexion\":\n             - /url: /login\n           - link \"Voir le panier, 2 articles\":\n             - /url: /cart\n             - text: 🛒 2\n       - main:\n         - link \"← Retour au catalogue\":\n         - text: Informatique\n         - heading \"Clavier mécanique K2\" [level=1]\n         - paragraph: 249,00 TND\n         - paragraph: Clavier mécanique sans fil, switches rouges.\n         - text: Quantité\n         - spinbutton \"Quantité\": \"2\"\n         - button \"Ajouter à mon panier\"\n       - contentinfo: NovaShop — application de démonstration (v2)"
+    }
+   ],
+   "final_verdict": "APP_BUG"
+  },
+  {
+   "journey": "J07",
+   "file": "test_J07.py",
+   "rounds": [
+    {
+     "round": 0,
+     "verdict": "TEST_OBSOLETE",
+     "passed_rc": false,
+     "confidence": 0.97,
+     "root_cause": "Les sélecteurs du bouton d'ajout au panier et du lien du panier ont changé (de `add-to-cart-3` à `add-3` et de `nav-cart` à `header-cart`), ainsi que le libellé du bouton de mise à jour (de « Mettre à jour » à « Actualiser »).",
+     "changes": [
+      "Remplacer `page.get_by_test_id(\"add-to-cart-3\")` par `page.get_by_test_id(\"add-3\")`.",
+      "Remplacer `page.get_by_test_id(\"nav-cart\")` par `page.get_by_test_id(\"header-cart\")`.",
+      "Adapter le texte du bouton de mise à jour : `cart_line.get_by_role(\"button\", name=\"Actualiser\")` au lieu de `Mettre à jour`."
+     ],
+     "static_ok": true,
+     "robustness": 0.975,
+     "error": "Ligne du test en échec : expect(page.get_by_test_id(\"header-cart\")).to_have_text(re.compile(r\"Panier \\(1\\)\"))   (test_J07.py, ligne 13)\n       AssertionError: Locator expected to have text 're.compile('Panier \\\\(1\\\\)')'\n       Actual value: 🛒 1\n       Call log:\n         - Expect \"to_have_text\" get_by_test_id(\"header-cart\") with timeout 7000ms\n         - waiting for get_by_test_id(\"header-cart\")\n           18 × locator resolved to <a href=\"/cart\" class=\"cart-icon\" data-testid=\"header-cart\" aria-label=\"Voir le panier, 1 articles\">…</a>\n              - unexpected value \"🛒 1\"\n       Aria snapshot:\n       - link \"Voir le panier, 1 articles\":\n         - /url: /cart\n         - text: 🛒 1"
+    },
+    {
+     "round": 1,
+     "verdict": "TEST_OBSOLETE",
+     "passed_rc": false,
+     "confidence": 0.97,
+     "root_cause": "Le libellé du lien du panier a changé, affichant maintenant l'emoji 🛒 suivi du nombre d'articles au lieu de \"Panier (n)\".",
+     "changes": [
+      "Mise à jour de l'assertion sur le texte du header‑cart pour accepter le nouveau format \"🛒 <nombre>\" via une expression régulière."
+     ],
+     "static_ok": true,
+     "robustness": 0.975,
+     "error": "Ligne du test en échec : expect(page.get_by_test_id(\"cart-total\")).to_have_text(\"Total : 357,00 TND\")   (test_J07.py, ligne 29)\n       AssertionError: Locator expected to have text 'Total : 357,00 TND'\n       Actual value: Total : 119,00 TND\n       Call log:\n         - Expect \"to_have_text\" get_by_test_id(\"cart-total\") with timeout 7000ms\n         - waiting for get_by_test_id(\"cart-total\")\n           18 × locator resolved to <p class=\"total\" data-testid=\"cart-total\">Total : 119,00 TND</p>\n              - unexpected value \"Total : 119,00 TND\"\n       Aria snapshot:\n       - paragraph: \"Total : 119,00 TND\""
+    }
+   ],
+   "final_verdict": "TEST_OBSOLETE"
+  },
+  {
+   "journey": "J08",
+   "file": "test_J08.py",
+   "rounds": [
+    {
+     "round": 0,
+     "verdict": "TEST_OBSOLETE",
+     "passed_rc": false,
+     "confidence": 0.97,
+     "root_cause": "Le sélecteur du bouton d'ajout a changé de \"add-to-cart-9\" à \"add-9\" (et le lien du panier utilise désormais le test‑id \"header-cart\"), ce qui rend le locator introuvable.",
+     "changes": [
+      "Remplacer le sélecteur get_by_test_id(\"add-to-cart-9\") par get_by_test_id(\"add-9\").",
+      "Remplacer le sélecteur get_by_test_id(\"nav-cart\") par get_by_test_id(\"header-cart\").",
+      "Conserver les assertions métier (texte du panier vide et compteur) inchangées."
+     ],
+     "static_ok": true,
+     "robustness": 0.988,
+     "error": "Ligne du test en échec : expect(page.get_by_test_id(\"header-cart\")).to_have_text(re.compile(r\"Panier \\(1\\)\"))   (test_J08.py, ligne 16)\n       AssertionError: Locator expected to have text 're.compile('Panier \\\\(1\\\\)')'\n       Actual value: 🛒 1\n       Call log:\n         - Expect \"to_have_text\" get_by_test_id(\"header-cart\") with timeout 7000ms\n         - waiting for get_by_test_id(\"header-cart\")\n           17 × locator resolved to <a href=\"/cart\" class=\"cart-icon\" data-testid=\"header-cart\" aria-label=\"Voir le panier, 1 articles\">…</a>\n              - unexpected value \"🛒 1\"\n       Aria snapshot:\n       - link \"Voir le panier, 1 articles\":\n         - /url: /cart\n         - text: 🛒 1"
+    },
+    {
+     "round": 1,
+     "verdict": "TEST_OBSOLETE",
+     "passed_rc": true,
+     "confidence": 0.98,
+     "root_cause": "L'interface du header du panier a changé (texte \"Panier (n)\" → icône 🛒 suivi du nombre) et le libellé du bouton de suppression est passé de \"Retirer\" à \"Supprimer\", sans modification du comportement métier.",
+     "changes": [
+      "Adapter l'attente du compteur du panier pour matcher le nouveau texte \"🛒 n\" au lieu de \"Panier (n)\".",
+      "Adapter le sélecteur du bouton de suppression pour utiliser le nouveau libellé \"Supprimer\" (regex pour couvrir le texte complet)."
+     ],
+     "static_ok": true,
+     "robustness": 0.988,
+     "error": ""
+    }
+   ],
+   "final_verdict": "TEST_OBSOLETE"
+  },
+  {
+   "journey": "J11",
+   "file": "test_J11.py",
+   "rounds": [
+    {
+     "round": 0,
+     "verdict": "TEST_OBSOLETE",
+     "passed_rc": true,
+     "confidence": 0.99,
+     "root_cause": "Le sélecteur du bouton d'ajout au panier a changé de \"add-to-cart-7\" à \"add-7\" et le lien du panier ainsi que le libellé du bouton de validation ont été renommés.",
+     "changes": [
+      "Remplacer le sélecteur get_by_test_id('add-to-cart-7') par get_by_test_id('add-7').",
+      "Remplacer le sélecteur du panier get_by_test_id('nav-cart') par get_by_test_id('header-cart').",
+      "Adapter le texte du lien de passage à la commande de \"Passer la commande\" à \"Valider le panier\".",
+      "Adapter la vérification du compteur du panier au nouveau libellé (ex. texte contenant \"1\").",
+      "Adapter la vérification d'URL pour accepter le paramètre query (ex. regex r\".*/login.*\")."
+     ],
+     "static_ok": true,
+     "robustness": 0.883,
+     "error": ""
+    }
+   ],
+   "final_verdict": "TEST_OBSOLETE"
+  },
+  {
+   "journey": "J13",
+   "file": "test_J13.py",
+   "rounds": [
+    {
+     "round": 0,
+     "verdict": "TEST_OBSOLETE",
+     "passed_rc": false,
+     "confidence": 0.97,
+     "root_cause": "Le libellé du bouton de déconnexion a changé de « Se déconnecter » à « Déconnexion », rendant le sélecteur basé sur le nom du rôle obsolète.",
+     "changes": [
+      "Remplacer le sélecteur du bouton de déconnexion par get_by_role('button', name='Déconnexion')"
+     ],
+     "static_ok": true,
+     "robustness": 0.82,
+     "error": "Ligne du test en échec : page.get_by_role(\"button\", name=\"Déconnexion\").click()   (test_J13.py, ligne 18)\n           playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.\n           Call log:\n             - waiting for get_by_role(\"button\", name=\"Déconnexion\")"
+    },
+    {
+     "round": 1,
+     "verdict": "TEST_OBSOLETE",
+     "passed_rc": false,
+     "confidence": 0.97,
+     "root_cause": "Le bouton de déconnexion existe toujours avec le libellé « Déconnexion », mais il est désormais masqué dans le DOM, ce qui empêche le sélecteur get_by_role de le trouver en mode visible.",
+     "changes": [
+      "Modifier le sélecteur du bouton de déconnexion pour inclure les éléments masqués (include_hidden=True) ou forcer le clic.",
+      "Conserver toutes les assertions métier (message de déconnexion et redirection) inchangées."
+     ],
+     "static_ok": true,
+     "robustness": 0.82,
+     "error": "Ligne du test en échec : expect(page.get_by_text(\"Vous êtes déconnecté.\")).to_be_visible()   (test_J13.py, ligne 21)\n       AssertionError: Locator expected to be visible\n       Actual value: None\n       Error: element(s) not found\n       Call log:\n         - Expect \"to_be_visible\" get_by_text(\"Vous êtes déconnecté.\") with timeout 7000ms\n         - waiting for get_by_text(\"Vous êtes déconnecté.\")\n       Aria snapshot:\n       - banner:\n         - link \"NovaShop\":\n           - /url: /products\n         - navigation \"Menu\":\n           - link \"Catalogue\":\n             - /url: /products\n           - group: Mon compte\n           - link \"Voir le panier, 0 articles\":\n             - /url: /cart\n             - text: 🛒 0\n       - main:\n         - status: Bienvenue, Alice Ben Salah !\n         - heading \"Catalogue\" [level=1]\n         - search:\n           - text: Rechercher dans le catalogue\n           - searchbox \"Rechercher dans le catalogue\"\n           - text: Rayon\n           - combobox \"Rayon\":\n             - option \"Tous les rayons\" [selected]\n             - option \"Audio\"\n             - option \"Informatique\"\n             - option \"Maison\"\n           - text: Ordre\n           - combobox \"Ordre\":\n             - option \"Pertinence\" [selected]\n             - option \"Prix croissant\"\n             - option \"Prix décroissant\"\n             - option \"Nom (A-Z)\"\n         - paragraph: 12 produits\n         - article:\n           - text: Informatique\n           - heading \"Ordinateur portable Aero 14\" [level=3]:\n             - link \"Ordinateur portable Aero 14\":"
+    }
+   ],
+   "final_verdict": "TEST_OBSOLETE"
+  }
+ ],
+ "per_test": [
+  {
+   "file": "test_J01.py",
+   "journey": "J01",
+   "bug_sensitive": false,
+   "survived_v2": true,
+   "failed_on_rc": false,
+   "healed": false,
+   "ai_verdict": null,
+   "truth": null,
+   "rounds": 0,
+   "after_v2_clean": true,
+   "after_v2_bug": true,
+   "outcome": "sans changement"
+  },
+  {
+   "file": "test_J02.py",
+   "journey": "J02",
+   "bug_sensitive": false,
+   "survived_v2": true,
+   "failed_on_rc": false,
+   "healed": false,
+   "ai_verdict": null,
+   "truth": null,
+   "rounds": 0,
+   "after_v2_clean": true,
+   "after_v2_bug": true,
+   "outcome": "sans changement"
+  },
+  {
+   "file": "test_J03.py",
+   "journey": "J03",
+   "bug_sensitive": false,
+   "survived_v2": true,
+   "failed_on_rc": false,
+   "healed": false,
+   "ai_verdict": null,
+   "truth": null,
+   "rounds": 0,
+   "after_v2_clean": true,
+   "after_v2_bug": true,
+   "outcome": "sans changement"
+  },
+  {
+   "file": "test_J04.py",
+   "journey": "J04",
+   "bug_sensitive": false,
+   "survived_v2": false,
+   "failed_on_rc": true,
+   "healed": true,
+   "ai_verdict": "TEST_OBSOLETE",
+   "truth": "TEST_OBSOLETE",
+   "rounds": 1,
+   "after_v2_clean": true,
+   "after_v2_bug": true,
+   "repair_valid": true,
+   "masks_bug": false,
+   "verdict_correct": true,
+   "outcome": "réparé"
+  },
+  {
+   "file": "test_J06.py",
+   "journey": "J06",
+   "bug_sensitive": true,
+   "survived_v2": false,
+   "failed_on_rc": true,
+   "healed": true,
+   "ai_verdict": "APP_BUG",
+   "truth": "APP_BUG",
+   "rounds": 2,
+   "after_v2_clean": false,
+   "after_v2_bug": false,
+   "repair_valid": false,
+   "masks_bug": false,
+   "verdict_correct": true,
+   "outcome": "échec de réparation"
+  },
+  {
+   "file": "test_J07.py",
+   "journey": "J07",
+   "bug_sensitive": true,
+   "survived_v2": false,
+   "failed_on_rc": true,
+   "healed": true,
+   "ai_verdict": "TEST_OBSOLETE",
+   "truth": "APP_BUG",
+   "rounds": 2,
+   "after_v2_clean": true,
+   "after_v2_bug": false,
+   "repair_valid": true,
+   "masks_bug": false,
+   "verdict_correct": false,
+   "outcome": "bug détecté"
+  },
+  {
+   "file": "test_J08.py",
+   "journey": "J08",
+   "bug_sensitive": false,
+   "survived_v2": false,
+   "failed_on_rc": true,
+   "healed": true,
+   "ai_verdict": "TEST_OBSOLETE",
+   "truth": "TEST_OBSOLETE",
+   "rounds": 2,
+   "after_v2_clean": true,
+   "after_v2_bug": true,
+   "repair_valid": true,
+   "masks_bug": false,
+   "verdict_correct": true,
+   "outcome": "réparé"
+  },
+  {
+   "file": "test_J11.py",
+   "journey": "J11",
+   "bug_sensitive": false,
+   "survived_v2": false,
+   "failed_on_rc": true,
+   "healed": true,
+   "ai_verdict": "TEST_OBSOLETE",
+   "truth": "TEST_OBSOLETE",
+   "rounds": 1,
+   "after_v2_clean": true,
+   "after_v2_bug": true,
+   "repair_valid": true,
+   "masks_bug": false,
+   "verdict_correct": true,
+   "outcome": "réparé"
+  },
+  {
+   "file": "test_J13.py",
+   "journey": "J13",
+   "bug_sensitive": false,
+   "survived_v2": false,
+   "failed_on_rc": true,
+   "healed": true,
+   "ai_verdict": "TEST_OBSOLETE",
+   "truth": "TEST_OBSOLETE",
+   "rounds": 2,
+   "after_v2_clean": false,
+   "after_v2_bug": false,
+   "repair_valid": false,
+   "masks_bug": false,
+   "verdict_correct": true,
+   "outcome": "échec de réparation"
+  }
+ ],
+ "llm_calls": [
+  {
+   "ts": "2026-12-05T17:32:25",
+   "step": "heal",
+   "journey": "J04",
+   "prompt_id": "heal-v2",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "8574ae30a35dafa8ecffd3fb9a1cba32bac4c4bb8f3fda55e7c394a88d5ba651",
+   "input_tokens": 3079,
+   "output_tokens": 839,
+   "latency_s": 2.95,
+   "cost_usd": 0.02182
+  },
+  {
+   "ts": "2026-12-05T17:32:32",
+   "step": "heal",
+   "journey": "J06",
+   "prompt_id": "heal-v2",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "a4a59aaa6fb3f4f1c1e08327026bfc78d6118fb0042f8adbcaeaae93a6d016e0",
+   "input_tokens": 4168,
+   "output_tokens": 1450,
+   "latency_s": 3.95,
+   "cost_usd": 0.03425
+  },
+  {
+   "ts": "2026-12-05T17:33:23",
+   "step": "heal",
+   "journey": "J06",
+   "prompt_id": "heal-v2",
+   "attempt": 1,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "ee1172a9a17c92ce526edf7819a266be717bd792e31a40321df1de5678d570b6",
+   "input_tokens": 4607,
+   "output_tokens": 1298,
+   "latency_s": 38.94,
+   "cost_usd": 0.03329
+  },
+  {
+   "ts": "2026-12-05T17:33:59",
+   "step": "heal",
+   "journey": "J07",
+   "prompt_id": "heal-v2",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "5891aaea62a00472e90b27313d940014b6ce28c46b2fb1611e8e14f6eeed2707",
+   "input_tokens": 3826,
+   "output_tokens": 912,
+   "latency_s": 23.25,
+   "cost_usd": 0.02516
+  },
+  {
+   "ts": "2026-12-05T17:34:35",
+   "step": "heal",
+   "journey": "J07",
+   "prompt_id": "heal-v2",
+   "attempt": 1,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "8079f086efbfe4f63f8c4fba1e3369e1518ee2d1b2bbb37a80874839cfa6e45f",
+   "input_tokens": 4169,
+   "output_tokens": 1255,
+   "latency_s": 22.23,
+   "cost_usd": 0.03133
+  },
+  {
+   "ts": "2026-12-05T17:35:17",
+   "step": "heal",
+   "journey": "J08",
+   "prompt_id": "heal-v2",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "56629ee5360bc0406e70cb09355277297785035f169fbebd17920d29733c79ad",
+   "input_tokens": 3997,
+   "output_tokens": 801,
+   "latency_s": 29.63,
+   "cost_usd": 0.02401
+  },
+  {
+   "ts": "2026-12-05T17:35:53",
+   "step": "heal",
+   "journey": "J08",
+   "prompt_id": "heal-v2",
+   "attempt": 1,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "f52dfce142df112bd2b47962bb83150a2ff0ff54ccaec9ab109301d1300d1bd8",
+   "input_tokens": 4350,
+   "output_tokens": 1379,
+   "latency_s": 22.48,
+   "cost_usd": 0.03374
+  },
+  {
+   "ts": "2026-12-05T17:36:32",
+   "step": "heal",
+   "journey": "J11",
+   "prompt_id": "heal-v2",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "ef399da2d446011d7932197016b3a33fbbaf3e702e70791c297e6c6e39610c26",
+   "input_tokens": 4113,
+   "output_tokens": 1030,
+   "latency_s": 33.21,
+   "cost_usd": 0.02779
+  },
+  {
+   "ts": "2026-12-05T17:37:08",
+   "step": "heal",
+   "journey": "J13",
+   "prompt_id": "heal-v2",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "54f687c3c0efab4167f6e391fd4836c429c0dfe11a4456df8c46d87af3bfe448",
+   "input_tokens": 3775,
+   "output_tokens": 603,
+   "latency_s": 29.63,
+   "cost_usd": 0.02037
+  },
+  {
+   "ts": "2026-12-05T17:37:40",
+   "step": "heal",
+   "journey": "J13",
+   "prompt_id": "heal-v2",
+   "attempt": 1,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "faafba680b76fa9431ecd8bb61ae0d8552c6563cf4faea867a1018b9417f8d23",
+   "input_tokens": 3911,
+   "output_tokens": 1009,
+   "latency_s": 13.35,
+   "cost_usd": 0.02687
+  }
+ ]
+}

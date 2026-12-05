@@ -1,0 +1,62 @@
+{
+ "run": "essai_gemini",
+ "generation": {
+  "variant": "grounded",
+  "model": "gemini-3.8-flash",
+  "provider": "gemini",
+  "feedback": true,
+  "journeys": 2,
+  "format_ok_first_pct": 0.0,
+  "static_ok_first_pct": 0.0,
+  "executable_first_pct": 0.0,
+  "executable_final_pct": 0.0,
+  "avg_rounds_used": 0.0,
+  "error_kinds": {
+   "llm": 2
+  },
+  "selector_strategies": {},
+  "selector_count": 0,
+  "robustness_avg": null,
+  "warnings": {},
+  "expects_per_test": 0.0,
+  "cost": {
+   "calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_s": 0,
+   "cost_usd": 0
+  },
+  "per_journey": [
+   {
+    "journey": "J01",
+    "title": "Connexion réussie",
+    "priority": "critique",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": null,
+    "error_kinds": [
+     "llm"
+    ]
+   },
+   {
+    "journey": "J09",
+    "title": "Commande complète (parcours d'achat nominal)",
+    "priority": "critique",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": null,
+    "error_kinds": [
+     "llm"
+    ]
+   }
+  ]
+ },
+ "effort": {
+  "manual_minutes_estimated": 24,
+  "ai_minutes": 0.2,
+  "correction_minutes": 15,
+  "notes": "Valeurs d'exemple : remplacez-les par vos propres mesures."
+ }
+}

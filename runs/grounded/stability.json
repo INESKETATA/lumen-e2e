@@ -1,0 +1,153 @@
+{
+ "runs": 2,
+ "outcomes": {
+  "test_J01.py": [
+   "passed",
+   "passed"
+  ],
+  "test_J02.py": [
+   "passed",
+   "passed"
+  ],
+  "test_J03.py": [
+   "passed",
+   "passed"
+  ],
+  "test_J04.py": [
+   "passed",
+   "passed"
+  ],
+  "test_J05.py": [
+   "failed",
+   "failed"
+  ],
+  "test_J06.py": [
+   "passed",
+   "passed"
+  ],
+  "test_J07.py": [
+   "passed",
+   "passed"
+  ],
+  "test_J08.py": [
+   "passed",
+   "passed"
+  ],
+  "test_J09.py": [
+   "failed",
+   "failed"
+  ],
+  "test_J10.py": [
+   "failed",
+   "failed"
+  ],
+  "test_J11.py": [
+   "passed",
+   "passed"
+  ],
+  "test_J12.py": [
+   "failed",
+   "failed"
+  ],
+  "test_J13.py": [
+   "passed",
+   "passed"
+  ]
+ },
+ "durations": {
+  "test_J01.py": [
+   2.936,
+   1.866
+  ],
+  "test_J02.py": [
+   0.92,
+   0.4
+  ],
+  "test_J03.py": [
+   0.982,
+   0.417
+  ],
+  "test_J04.py": [
+   1.686,
+   0.642
+  ],
+  "test_J05.py": [
+   10.653,
+   10.283
+  ],
+  "test_J06.py": [
+   3.183,
+   2.501
+  ],
+  "test_J07.py": [
+   3.378,
+   2.516
+  ],
+  "test_J08.py": [
+   3.166,
+   1.904
+  ],
+  "test_J09.py": [
+   9.612,
+   8.311
+  ],
+  "test_J10.py": [
+   8.603,
+   8.495
+  ],
+  "test_J11.py": [
+   3.077,
+   2.4
+  ],
+  "test_J12.py": [
+   12.222,
+   11.502
+  ],
+  "test_J13.py": [
+   3.725,
+   2.791
+  ]
+ },
+ "routes_visited": {
+  "GET /login": 20,
+  "POST /login": 14,
+  "GET /products": 22,
+  "GET /api/products": 24,
+  "GET /product/<int:pid>": 4,
+  "POST /api/cart": 16,
+  "GET /cart": 16,
+  "POST /cart/update/<int:pid>": 2,
+  "POST /cart/remove/<int:pid>": 2,
+  "GET /checkout": 2,
+  "POST /logout": 2
+ },
+ "routes_reference": [
+  "GET /login",
+  "POST /login",
+  "POST /logout",
+  "GET /products",
+  "GET /api/products",
+  "GET /product/<int:pid>",
+  "POST /api/cart",
+  "GET /cart",
+  "POST /cart/update/<int:pid>",
+  "POST /cart/remove/<int:pid>",
+  "GET /checkout",
+  "POST /checkout",
+  "GET /order/<int:oid>",
+  "GET /orders"
+ ],
+ "routes_covered": [
+  "GET /login",
+  "POST /login",
+  "POST /logout",
+  "GET /products",
+  "GET /api/products",
+  "GET /product/<int:pid>",
+  "POST /api/cart",
+  "GET /cart",
+  "POST /cart/update/<int:pid>",
+  "POST /cart/remove/<int:pid>",
+  "GET /checkout"
+ ]
+}

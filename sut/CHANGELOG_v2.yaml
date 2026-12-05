@@ -1,0 +1,55 @@
+# Évolution de l'interface NovaShop v1 -> v2 (vérité terrain pour l'auto-réparation)
+# Chaque changement est typé pour analyser QUELS changements l'IA sait absorber.
+ui_changes:
+  - id: C01
+    page: login
+    type: texte
+    description: "Bouton « Se connecter » renommé « Connexion » ; titre « Se connecter » -> « Connexion à votre compte »"
+  - id: C02
+    page: login
+    type: libellé+id
+    description: "Champ « E-mail » (#email) -> « Adresse e-mail » (#user-email) ; #password -> #user-password"
+  - id: C03
+    page: navigation
+    type: structure
+    description: "Liens « Mes commandes » et « Se déconnecter » déplacés dans un menu déroulant « Mon compte » ; « Se déconnecter » -> « Déconnexion » ; « Mes commandes » -> « Historique des commandes »"
+  - id: C04
+    page: navigation
+    type: test-id+texte
+    description: "Lien « Panier (n) » [data-testid=nav-cart] remplacé par une icône [data-testid=header-cart] avec aria-label « Voir le panier, n articles » ; « Produits » -> « Catalogue »"
+  - id: C05
+    page: produits
+    type: comportement
+    description: "Recherche instantanée : le bouton « Rechercher » est supprimé ; « Recherche » -> « Rechercher dans le catalogue » ; « Catégorie » -> « Rayon » (option « Toutes » -> « Tous les rayons ») ; « Trier par » -> « Ordre »"
+  - id: C06
+    page: produits
+    type: test-id+texte+css
+    description: "Bouton « Ajouter au panier » -> « Ajouter » (aria-label « Ajouter <nom> au panier ») ; data-testid add-to-cart-<id> -> add-<id> ; classe .product-card -> .card-item ; titre « Nos produits » -> « Catalogue » ; toast « Produit ajouté au panier » -> « « <nom> » a été ajouté »"
+  - id: C07
+    page: fiche produit
+    type: texte
+    description: "Bouton « Ajouter au panier » -> « Ajouter à mon panier » ; lien « Retour aux produits » -> « Retour au catalogue »"
+  - id: C08
+    page: panier
+    type: texte
+    description: "Titre « Mon panier » -> « Votre panier » ; « Mettre à jour » -> « Actualiser » ; « Retirer » -> « Supprimer » ; « Passer la commande » -> « Valider le panier »"
+  - id: C09
+    page: commande
+    type: flux
+    description: "Paiement en 2 étapes : « Livraison » (bouton « Continuer vers le paiement ») puis « Paiement » (bouton « Payer et confirmer ») ; « Code postal » -> « Code postal (4 chiffres) »"
+  - id: C10
+    page: confirmation / historique
+    type: texte
+    description: "« Merci pour votre commande ! » -> « Commande confirmée » ; « Mes commandes » -> « Historique des commandes »"
+
+# Régression fonctionnelle injectée (INJECT_BUG=1). Une réparation qui la masque est une « fausse réparation ».
+injected_bugs:
+  - id: B01
+    description: "Le total du panier (et de la commande) ignore les quantités : total = somme des prix unitaires."
+    impacted: [cart-total, checkout-total, order-total]
+
+stable_contract:
+  description: "Attributs data-testid conservés entre v1 et v2 (contrat de testabilité)."
+  test_ids: [login-submit, current-user, product-card, product-price, result-count, detail-add,
+             cart-line-<id>, line-subtotal, cart-total, cart-empty, checkout-total, order-number,
+             order-total, order-row, orders-empty]

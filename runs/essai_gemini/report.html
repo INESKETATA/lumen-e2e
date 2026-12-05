@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen E2E — rapport d'évaluation</title>
+<style>
+.viz-root { color-scheme: light; --surface-0:#f4f4f1; --surface-1:#fcfcfb; --line:#e4e3dd; --text-primary:#0b0b0b;
+  --text-secondary:#52514e; --muted:#7a7972; --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a;
+  --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b; --accent:#2a78d6; }
+@media (prefers-color-scheme: dark) { .viz-root { color-scheme: dark; --surface-0:#121211; --surface-1:#1a1a19;
+  --line:#2e2e2c; --text-primary:#f0efec; --text-secondary:#c3c2b7; --muted:#9a998f; --series-1:#3987e5;
+  --series-2:#d95926; --series-3:#199e70; --accent:#3987e5; } }
+* { box-sizing: border-box; }
+body { margin:0; }
+.viz-root { min-height:100vh; background:var(--surface-0); color:var(--text-primary);
+  font:14px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding:0 0 40px; }
+.hero { padding:44px 48px 28px; border-bottom:1px solid var(--line); background:var(--surface-1); }
+.eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:12px; color:var(--accent); margin:0 0 6px; font-weight:600; }
+h1 { font-size:30px; letter-spacing:-.02em; margin:0 0 8px; }
+h2 { font-size:17px; margin:0 0 6px; letter-spacing:-.01em; }
+h3 { font-size:13px; margin:18px 0 6px; color:var(--text-secondary); }
+.meta, .lead, .muted { color:var(--text-secondary); }
+.lead { margin:0 0 16px; max-width:900px; }
+.small { font-size:12px; }
+section, .banner, .foot { margin:22px 48px 0; }
+.banner { background:var(--surface-1); border:1px solid var(--line); border-left:4px solid var(--warning); padding:12px 16px; border-radius:10px; color:var(--text-secondary); }
+.card { background:var(--surface-1); border:1px solid var(--line); border-radius:14px; padding:22px 24px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.grid2 > .card { margin:0; }
+@media (max-width:1000px) { .grid2 { grid-template-columns:1fr; } }
+.tiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+@media (max-width:1000px) { .tiles { grid-template-columns:repeat(2, 1fr); } }
+.tile { background:var(--surface-1); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+.tile.good { border-top:3px solid var(--good); } .tile.bad { border-top:3px solid var(--critical); } .tile.warn { border-top:3px solid var(--warning); }
+.t-label { color:var(--text-secondary); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
+.t-value { font-size:30px; font-weight:700; letter-spacing:-.02em; margin:4px 0 2px; font-variant-numeric:tabular-nums; }
+.t-sub { color:var(--muted); font-size:12px; }
+.legend { display:flex; gap:18px; margin:0 0 12px; color:var(--text-secondary); font-size:13px; }
+.lg i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+.b-row { display:grid; grid-template-columns:230px 1fr; gap:14px; align-items:center; padding:6px 0; border-top:1px solid var(--line); }
+.b-row:first-child { border-top:none; }
+.b-label { color:var(--text-secondary); }
+.b-tracks { display:grid; gap:4px; }
+.b-track { position:relative; height:18px; display:flex; align-items:center; }
+.b-fill { height:12px; border-radius:0 4px 4px 0; min-width:2px; }
+.b-val { margin-left:8px; font-size:12px; color:var(--text-primary); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; margin:6px 0 16px; }
+.kpis div { color:var(--text-secondary); font-size:13px; }
+.kpis span { display:block; font-size:26px; font-weight:700; color:var(--text-primary); font-variant-numeric:tabular-nums; }
+.funnel { display:flex; gap:12px; flex-wrap:wrap; }
+.funnel-item { display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+.f-num { font-weight:700; font-size:18px; }
+.st { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--text-primary); white-space:nowrap; }
+.st b { display:inline-grid; place-items:center; width:16px; height:16px; border-radius:50%; font-size:10px; color:#fff; }
+.st-good b { background:var(--good); } .st-critical b { background:var(--critical); } .st-serious b { background:var(--serious); }
+.st-warning b { background:var(--warning); color:#000; } .st-neutral b { background:var(--muted); }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; padding:8px 10px; border-bottom:1px solid var(--line); }
+td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+table.mini td { padding:7px 8px; }
+.dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; border:2px solid var(--surface-1); }
+.dot.ok { background:var(--good); } .dot.ko { background:var(--critical); }
+code { font-family:"JetBrains Mono", ui-monospace, Menlo, monospace; font-size:12px; background:var(--surface-0); padding:1px 5px; border-radius:4px; }
+.crit li { margin:6px 0; color:var(--text-secondary); } .crit b { color:var(--text-primary); }
+.foot { color:var(--muted); font-size:12px; }
+.tip { position:fixed; z-index:10; background:var(--text-primary); color:var(--surface-1); padding:6px 10px; border-radius:6px; font-size:12px; pointer-events:none; }
+</style></head>
+<body><div class="viz-root">
+<header class="hero">
+  <div><p class="eyebrow">Projet 4 · Tests end-to-end d'interface web générés par IA</p>
+  <h1>Lumen E2E — rapport d'évaluation</h1>
+  <p class="meta">Application : NovaShop v1 → v2 · Modèle : <b>gemini-3.8-flash</b> (gemini)
+   · Variante : grounded · Run : essai_gemini · 05/12/2026 16:18 · v1.0.0</p></div>
+</header>
+
+<section class="tiles"><div class="tile "><div class="t-label">Scripts exécutables</div><div class="t-value">0,0%</div><div class="t-sub">0,0% dès le 1er essai</div></div><div class="tile warn"><div class="t-label">Tests instables</div><div class="t-value">—</div><div class="t-sub">sur — exécutions répétées</div></div><div class="tile "><div class="t-label">Couverture des parcours</div><div class="t-value">—</div><div class="t-sub">0/13 parcours verts et stables</div></div><div class="tile "><div class="t-label">Couverture des routes</div><div class="t-value">—</div><div class="t-sub">routes de l'application visitées</div></div><div class="tile "><div class="t-label">Robustesse des sélecteurs</div><div class="t-value">0/100</div><div class="t-sub">0 sélecteurs analysés</div></div><div class="tile "><div class="t-label">Réparations valides v1→v2</div><div class="t-value">—</div><div class="t-sub">0 tests cassés par l'évolution</div></div><div class="tile bad"><div class="t-label">Fausses réparations</div><div class="t-value">—</div><div class="t-sub">bugs détectés : —/—</div></div><div class="tile "><div class="t-label">Coût IA estimé</div><div class="t-value">0,00 $</div><div class="t-sub">0 appels LLM</div></div></section>
+
+<section class="card">
+  <h2>Étude d'ablation : prompt ancré vs prompt naïf</h2>
+  <p class="lead">Même modèle, mêmes parcours. La variante <b>ancrée</b> reçoit les captures réelles de l'interface
+  (arbre ARIA + attributs de test), des règles de robustesse et un exemple ; elle bénéficie d'une boucle de correction
+  guidée par l'exécution. La variante <b>naïve</b> ne reçoit que le texte du parcours, sans rétroaction.</p>
+  <div class="legend"><span class="lg"><i style="background:var(--series-1)"></i>Ancré (DOM + règles + rétroaction)</span><span class="lg"><i style="background:var(--series-2)"></i>Naïf (texte seul)</span></div><div class="bars"><div class="b-row"><div class="b-label">Sortie JSON conforme</div><div class="b-tracks"><div class="b-track" data-tip="Ancré (DOM + règles + rétroaction) — Sortie JSON conforme : 0,0%"><div class="b-fill" style="width:0.0%;background:var(--series-1)"></div><span class="b-val">0,0%</span></div><div class="b-track" data-tip="Naïf (texte seul) — Sortie JSON conforme : 100,0%"><div class="b-fill" style="width:100.0%;background:var(--series-2)"></div><span class="b-val">100,0%</span></div></div></div><div class="b-row"><div class="b-label">Validation statique OK</div><div class="b-tracks"><div class="b-track" data-tip="Ancré (DOM + règles + rétroaction) — Validation statique OK : 0,0%"><div class="b-fill" style="width:0.0%;background:var(--series-1)"></div><span class="b-val">0,0%</span></div><div class="b-track" data-tip="Naïf (texte seul) — Validation statique OK : 84,6%"><div class="b-fill" style="width:84.6%;background:var(--series-2)"></div><span class="b-val">84,6%</span></div></div></div><div class="b-row"><div class="b-label">Exécutable au 1er essai</div><div class="b-tracks"><div class="b-track" data-tip="Ancré (DOM + règles + rétroaction) — Exécutable au 1er essai : 0,0%"><div class="b-fill" style="width:0.0%;background:var(--series-1)"></div><span class="b-val">0,0%</span></div><div class="b-track" data-tip="Naïf (texte seul) — Exécutable au 1er essai : 7,7%"><div class="b-fill" style="width:7.7%;background:var(--series-2)"></div><span class="b-val">7,7%</span></div></div></div><div class="b-row"><div class="b-label">Exécutable final</div><div class="b-tracks"><div class="b-track" data-tip="Ancré (DOM + règles + rétroaction) — Exécutable final : 0,0%"><div class="b-fill" style="width:0.0%;background:var(--series-1)"></div><span class="b-val">0,0%</span></div><div class="b-track" data-tip="Naïf (texte seul) — Exécutable final : 7,7%"><div class="b-fill" style="width:7.7%;background:var(--series-2)"></div><span class="b-val">7,7%</span></div></div></div><div class="b-row"><div class="b-label">Robustesse des sélecteurs (/100)</div><div class="b-tracks"><div class="b-track" data-tip="Ancré (DOM + règles + rétroaction) — Robustesse des sélecteurs (/100) : 0%"><div class="b-fill" style="width:0.0%;background:var(--series-1)"></div><span class="b-val">0%</span></div><div class="b-track" data-tip="Naïf (texte seul) — Robustesse des sélecteurs (/100) : 24,8%"><div class="b-fill" style="width:24.8%;background:var(--series-2)"></div><span class="b-val">24,8%</span></div></div></div><div class="b-row"><div class="b-label">Tests stables et verts</div><div class="b-tracks"><div class="b-track" data-tip="Ancré (DOM + règles + rétroaction) — Tests stables et verts : —"><div class="b-fill" style="width:0.0%;background:var(--series-1)"></div><span class="b-val">—</span></div><div class="b-track" data-tip="Naïf (texte seul) — Tests stables et verts : 7,7%"><div class="b-fill" style="width:7.7%;background:var(--series-2)"></div><span class="b-val">7,7%</span></div></div></div></div>
+</section>
+
+
+<section class="grid2">
+  <div class="card">
+    <h2>Stratégies de sélection utilisées</h2>
+    <p class="lead">Part de chaque stratégie parmi les sélecteurs des tests (score pondéré : data-testid = 1,
+    rôle = 0,9, libellé = 0,85, texte = 0,5, classe CSS = 0,15, XPath = 0).</p>
+    <div class="legend"><span class="lg"><i style="background:var(--series-1)"></i>Ancré</span><span class="lg"><i style="background:var(--series-2)"></i>Naïf</span></div><div class="bars"><div class="b-row"><div class="b-label">texte</div><div class="b-tracks"><div class="b-track" data-tip="Ancré — texte : 0,0%"><div class="b-fill" style="width:0.0%;background:var(--series-1)"></div><span class="b-val">0,0%</span></div><div class="b-track" data-tip="Naïf — texte : 23,1%"><div class="b-fill" style="width:23.1%;background:var(--series-2)"></div><span class="b-val">23,1%</span></div></div></div><div class="b-row"><div class="b-label">CSS .classe</div><div class="b-tracks"><div class="b-track" data-tip="Ancré — CSS .classe : 0,0%"><div class="b-fill" style="width:0.0%;background:var(--series-1)"></div><span class="b-val">0,0%</span></div><div class="b-track" data-tip="Naïf — CSS .classe : 65,4%"><div class="b-fill" style="width:65.4%;background:var(--series-2)"></div><span class="b-val">65,4%</span></div></div></div><div class="b-row"><div class="b-label">autre</div><div class="b-tracks"><div class="b-track" data-tip="Ancré — autre : 0,0%"><div class="b-fill" style="width:0.0%;background:var(--series-1)"></div><span class="b-val">0,0%</span></div><div class="b-track" data-tip="Naïf — autre : 11,5%"><div class="b-fill" style="width:11.5%;background:var(--series-2)"></div><span class="b-val">11,5%</span></div></div></div></div>
+  </div>
+  <div class="card">
+    <h2>Survie des sélecteurs à l'évolution v1 → v2</h2>
+    <p class="lead">Part des sélecteurs v1 conservés tels quels après réparation. Un <code>data-testid</code> ne
+    survit que si l'équipe le maintient (contrat de testabilité) ; un rôle survit tant que le libellé est stable.</p>
+    <p>—</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Détail par parcours</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>ID</th><th>Parcours</th><th>Priorité</th><th>1er essai</th><th>Final</th><th>Tours</th>
+    <th>Erreurs IA</th><th>Robustesse</th><th>Stabilité</th><th>Évolution v2</th><th>Diagnostic IA</th></tr></thead>
+    <tbody><tr><td><b>J01</b></td><td>Connexion réussie</td><td>critique</td><td><span class="st st-serious"><b>▲</b>non</span></td><td><span class="st st-critical"><b>✕</b>non</span></td><td class='num'>0</td><td>llm</td><td class='num'>0</td><td></td><td>—</td><td><code></code></td></tr><tr><td><b>J09</b></td><td>Commande complète (parcours d&#x27;achat nominal)</td><td>critique</td><td><span class="st st-serious"><b>▲</b>non</span></td><td><span class="st st-critical"><b>✕</b>non</span></td><td class='num'>0</td><td>llm</td><td class='num'>0</td><td></td><td>—</td><td><code></code></td></tr></tbody></table></div>
+</section>
+
+<section class="grid2">
+  <div class="card"><h2>Erreurs de l'IA (variante ancrée)</h2>
+    <table class='mini'><thead><tr><th>Type d&#x27;erreur</th><th class='num'>Occurrences</th></tr></thead><tbody><tr><td>appel LLM</td><td class='num'>2</td></tr></tbody></table>
+    <h3>Ligne de base naïve</h3><table class='mini'><thead><tr><th>Type d&#x27;erreur</th><th class='num'>Occurrences</th></tr></thead><tbody><tr><td>échec à l&#x27;exécution</td><td class='num'>10</td></tr><tr><td>rejet par l&#x27;analyse statique</td><td class='num'>2</td></tr></tbody></table>
+    <h3>Avertissements (naïf)</h3><table class='mini'><thead><tr><th>Anti-pattern détecté</th><th class='num'>Tests</th></tr></thead><tbody><tr><td>Sélection par position (.nth/.first/.last)</td><td class='num'>5</td></tr><tr><td>networkidle : attente fragile et lente</td><td class='num'>1</td></tr></tbody></table>
+  </div>
+  <div class="card"><h2>Coûts et effort</h2>
+    <table class='mini'><tbody>
+      <tr><td>Appels LLM (génération + corrections)</td><td class='num'>0</td></tr>
+      <tr><td>Appels LLM (auto-réparation)</td><td class='num'>0</td></tr>
+      <tr><td>Tokens en entrée</td><td class='num'>0</td></tr>
+      <tr><td>Tokens en sortie</td><td class='num'>0</td></tr>
+      <tr><td>Tours de correction moyens par parcours</td><td class='num'>0,0</td></tr>
+      <tr><td>Assertions <code>expect</code> par test</td><td class='num'>0,0</td></tr>
+      <tr><td>Durée moyenne d'un test</td><td class='num'>—</td></tr>
+      <tr><td>Écriture manuelle estimée</td><td class='num'>24 min</td></tr><tr><td>Pipeline IA (génération + exécution)</td><td class='num'>0.2 min</td></tr><tr><td>Relecture / correction humaine</td><td class='num'>15 min</td></tr>
+    </tbody></table>
+    <p class="muted small">Coût estimé à partir de la grille de prix de <code>config.yaml</code>.</p>
+  </div>
+</section>
+<section class="card">
+  <h2>Limites et regard critique</h2>
+  <ul class="crit">
+    <li><b>Ancrage indispensable :</b> sans captures de l'interface, le modèle invente des sélecteurs
+    (classes CSS, identifiants supposés) et des attentes fixes ; c'est la première cause d'échec de la ligne de base.</li>
+    <li><b>Les informations absentes des captures restent devinées</b> (ex. le texte d'une notification masquée
+    au moment de la capture) : les hypothèses déclarées par l'IA sont consignées dans le journal de prompts.</li>
+    <li><b>Correspondance partielle des noms accessibles :</b> <code>get_by_role(name=…)</code> est par défaut une
+    recherche de sous-chaîne, source d'ambiguïtés (« Mes commandes » / « Voir mes commandes ») corrigées par la boucle de rétroaction.</li>
+    <li><b>Risque de fausse réparation :</b> une IA qui « répare » en alignant l'assertion sur la valeur observée masque
+    les régressions ; la règle d'or du prompt et l'oracle v1 + bug permettent de le mesurer.</li>
+    <li><b>Validité externe :</b> une seule application, 13 parcours, un bug injecté ; les résultats doivent être
+    confirmés sur d'autres modèles (variabilité) et d'autres applications.</li>
+  </ul>
+</section>
+<footer class="foot">Artefacts : <code>generation.json</code>, <code>stability.json</code>, <code>healing.json</code>,
+<code>metrics.json</code>, <code>prompt_log.jsonl</code> / <code>prompt_log.md</code>, traces Playwright
+(<code>playwright show-trace</code>).</footer>
+<div id="tip" class="tip" hidden></div>
+</div>
+<script>
+const tip = document.getElementById('tip');
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest('[data-tip]'); if (!t) { tip.hidden = true; return; }
+  tip.textContent = t.dataset.tip; tip.hidden = false;
+});
+document.addEventListener('mousemove', e => { tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+</script>
+</body></html>

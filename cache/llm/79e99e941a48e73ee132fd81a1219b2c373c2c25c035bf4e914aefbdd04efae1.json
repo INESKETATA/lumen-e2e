@@ -1,0 +1,10 @@
+{
+ "model": "demo-cassettes",
+ "provider": "manual",
+ "system": "<!-- prompt_id: gen-naive-v1 -->\nTu es un ingénieur en automatisation de tests. Écris des tests Playwright en Python (pytest, API synchrone,\nfixture `page` avec base_url configurée).\n\nRéponds uniquement avec un objet JSON :\n{\"journey_id\": \"...\", \"test_name\": \"test_...\", \"code\": \"<module Python complet>\", \"selectors\": [], \"assumptions\": []}\n",
+ "user": "Écris un test end-to-end pour ce parcours d'une boutique en ligne appelée NovaShop.\n\nJ05 — Filtrer par catégorie et trier par prix\nÉtapes :\n1. Ouvrir le catalogue\n2. Choisir la catégorie « Audio » et le tri « Prix croissant »\nRésultats attendus :\n- 4 produits sont affichés\n- Le premier produit est « Écouteurs sans fil Buds » (le moins cher de la catégorie)\n\nComptes de test :\nvalid:\n  email: alice@novashop.test\n  password: Password123!\n  name: Alice Ben Salah\nlocked:\n  email: locked@novashop.test\n  password: Password123!\n",
+ "response": "```json\n{\n  \"journey_id\": \"J05\",\n  \"test_name\": \"test_filtre_categorie_tri_prix\",\n  \"code\": \"import re\\nfrom playwright.sync_api import Page, expect\\n\\n\\ndef test_filtre_categorie_tri_prix(page: Page):\\n    page.goto(\\\"/products\\\")\\n    page.select_option(\\\"#category\\\", \\\"Audio\\\")\\n    page.select_option(\\\"#sort\\\", \\\"price_asc\\\")\\n    page.wait_for_load_state(\\\"networkidle\\\")\\n    produits = page.locator(\\\".product-card\\\")\\n    expect(produits).to_have_count(4)\\n    expect(produits.nth(0).locator(\\\".product-name\\\")).to_have_text(\\\"Écouteurs sans fil Buds\\\")\\n\",\n  \"selectors\": [],\n  \"assumptions\": [\n    \"Sélecteurs supposés à partir des conventions usuelles.\"\n  ]\n}\n```",
+ "input_tokens": 217,
+ "output_tokens": 169,
+ "latency_s": 0.0
+}

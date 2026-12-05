@@ -1,0 +1,10 @@
+{
+ "model": "demo-cassettes",
+ "provider": "manual",
+ "system": "<!-- prompt_id: gen-naive-v1 -->\nTu es un ingénieur en automatisation de tests. Écris des tests Playwright en Python (pytest, API synchrone,\nfixture `page` avec base_url configurée).\n\nRéponds uniquement avec un objet JSON :\n{\"journey_id\": \"...\", \"test_name\": \"test_...\", \"code\": \"<module Python complet>\", \"selectors\": [], \"assumptions\": []}\n",
+ "user": "Écris un test end-to-end pour ce parcours d'une boutique en ligne appelée NovaShop.\n\nJ02 — Connexion refusée (mot de passe incorrect)\nÉtapes :\n1. Ouvrir la page de connexion\n2. Saisir l'e-mail d'Alice et un mauvais mot de passe\n3. Valider\nRésultats attendus :\n- Un message d'erreur « Identifiants incorrects. » est affiché\n- L'utilisateur reste sur la page de connexion\n\nComptes de test :\nvalid:\n  email: alice@novashop.test\n  password: Password123!\n  name: Alice Ben Salah\nlocked:\n  email: locked@novashop.test\n  password: Password123!\n",
+ "response": "```json\n{\n  \"journey_id\": \"J02\",\n  \"test_name\": \"test_connexion_mot_de_passe_incorrect\",\n  \"code\": \"import re\\nfrom playwright.sync_api import Page, expect\\n\\n\\ndef test_connexion_mot_de_passe_incorrect(page: Page):\\n    page.goto(\\\"/login\\\")\\n    page.fill(\\\"#email\\\", \\\"alice@novashop.test\\\")\\n    page.fill(\\\"#password\\\", \\\"mauvais\\\")\\n    page.click(\\\"button[type=submit]\\\")\\n    expect(page.locator(\\\".error\\\")).to_have_text(\\\"Identifiants incorrects.\\\")\\n    expect(page).to_have_url(re.compile(\\\".*/login\\\"))\\n\",\n  \"selectors\": [],\n  \"assumptions\": [\n    \"Sélecteurs supposés à partir des conventions usuelles.\"\n  ]\n}\n```",
+ "input_tokens": 219,
+ "output_tokens": 157,
+ "latency_s": 0.0
+}

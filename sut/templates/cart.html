@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Panier{% endblock %}
+{% block content %}
+<h1>{{ 'Votre panier' if v2 else 'Mon panier' }}</h1>
+{% if not lines %}
+  <p class="empty" data-testid="cart-empty">Votre panier est vide.</p>
+  <a class="btn" href="{{ url_for('products') }}">{{ 'Parcourir le catalogue' if v2 else 'Continuer mes achats' }}</a>
+{% else %}
+<table class="table">
+  <thead><tr><th>Produit</th><th>Prix unitaire</th><th>Quantité</th><th>Sous-total</th><th></th></tr></thead>
+  <tbody>
+  {% for l in lines %}
+    <tr data-testid="cart-line-{{ l.product.id }}">
+      <td>{{ l.product.name }}</td>
+      <td>{{ l.product.price|tnd }}</td>
+      <td>
+        <form method="post" action="{{ url_for('cart_update', pid=l.product.id) }}" class="inline">
+          <label class="sr-only" for="qty-{{ l.product.id }}">Quantité pour {{ l.product.name }}</label>
+          <input id="qty-{{ l.product.id }}" name="qty" type="number" min="0" max="10" value="{{ l.qty }}">
+          <button class="btn small" type="submit">{{ 'Actualiser' if v2 else 'Mettre à jour' }}</button>
+        </form>
+      </td>
+      <td data-testid="line-subtotal">{{ l.subtotal|tnd }}</td>
+      <td>
+        <form method="post" action="{{ url_for('cart_remove', pid=l.product.id) }}" class="inline">
+          <button class="btn small danger" type="submit"
+            {% if v2 %}aria-label="Supprimer {{ l.product.name }}">Supprimer{% else %}>Retirer{% endif %}</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<div class="summary">
+  <p class="total" data-testid="cart-total">Total : {{ total|tnd }}</p>
+  <a class="btn primary" href="{{ url_for('checkout') }}">{{ 'Valider le panier' if v2 else 'Passer la commande' }}</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,5 @@
+# Effort humain mesuré par le binôme (à compléter honnêtement, au chronomètre).
+# Sert au calcul « temps gagné vs temps de correction » dans le rapport.
+manual_minutes_per_test: 12        # temps moyen pour écrire À LA MAIN un test E2E équivalent (mesuré sur 3 tests)
+correction_minutes_total: 15       # temps passé à relire / corriger les tests générés par l'IA
+notes: "Valeurs d'exemple : remplacez-les par vos propres mesures."

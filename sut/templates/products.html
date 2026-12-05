@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Produits{% endblock %}
+{% block content %}
+<h1>{{ 'Catalogue' if v2 else 'Nos produits' }}</h1>
+<form id="filters" class="filters" role="search">
+  {% if v2 %}
+    <label for="q">Rechercher dans le catalogue</label>
+    <input id="q" name="q" type="search" placeholder="Nom du produit…">
+    <label for="category">Rayon</label>
+    <select id="category" name="category"><option value="">Tous les rayons</option>
+      {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select>
+    <label for="sort">Ordre</label>
+    <select id="sort" name="sort"><option value="">Pertinence</option><option value="price_asc">Prix croissant</option>
+      <option value="price_desc">Prix décroissant</option><option value="name">Nom (A-Z)</option></select>
+  {% else %}
+    <label for="search">Recherche</label>
+    <input id="search" name="q" type="text" placeholder="Rechercher un produit">
+    <label for="category">Catégorie</label>
+    <select id="category" name="category"><option value="">Toutes</option>
+      {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select>
+    <label for="sort">Trier par</label>
+    <select id="sort" name="sort"><option value="">Par défaut</option><option value="price_asc">Prix croissant</option>
+      <option value="price_desc">Prix décroissant</option><option value="name">Nom</option></select>
+    <button class="btn primary" type="submit">Rechercher</button>
+  {% endif %}
+</form>
+<p id="loading" class="loading" role="status" hidden>Chargement…</p>
+<p class="count" data-testid="result-count"></p>
+<div id="grid" class="grid" aria-label="Liste des produits"></div>
+{% endblock %}
+{% block scripts %}
+<script>
+const fmt = v => v.toLocaleString('fr-FR', {minimumFractionDigits: 2}).replace(/ /g, ' ') + ' TND';
+let reqId = 0;
+async function load() {
+  const f = new FormData(document.getElementById('filters'));
+  const params = new URLSearchParams(f);
+  const grid = document.getElementById('grid');
+  const loading = document.getElementById('loading');
+  const count = document.querySelector('[data-testid=result-count]');
+  const my = ++reqId;
+  loading.hidden = false; grid.innerHTML = ''; count.textContent = '';
+  const items = await (await fetch('/api/products?' + params)).json();
+  if (my !== reqId) return;
+  loading.hidden = true;
+  count.textContent = items.length + (items.length > 1 ? ' produits' : ' produit');
+  if (!items.length) { grid.innerHTML = '<p class="empty">Aucun produit trouvé.</p>'; return; }
+  for (const p of items) {
+    const el = document.createElement('article');
+    el.className = window.NOVA.v2 ? 'card-item' : 'product-card';
+    el.dataset.testid = 'product-card';
+    const btn = window.NOVA.v2
+      ? `<button class="btn primary" data-testid="add-${p.id}" aria-label="Ajouter ${p.name} au panier">Ajouter</button>`
+      : `<button class="btn primary" data-testid="add-to-cart-${p.id}">Ajouter au panier</button>`;
+    el.innerHTML = `<span class="tag">${p.category}</span>
+      <h3><a href="/product/${p.id}">${p.name}</a></h3>
+      <p class="price" data-testid="product-price">${fmt(p.price)}</p>${btn}`;
+    el.querySelector('button').addEventListener('click', () => addToCart(p.id, 1));
+    grid.appendChild(el);
+  }
+}
+const form = document.getElementById('filters');
+form.addEventListener('submit', e => { e.preventDefault(); load(); });
+if (window.NOVA.v2) {
+  let t; document.getElementById('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(load, 300); });
+  document.getElementById('category').addEventListener('change', load);
+  document.getElementById('sort').addEventListener('change', load);
+}
+load();
+</script>
+{% endblock %}

@@ -1,0 +1,464 @@
+{
+ "run": "grounded",
+ "generation": {
+  "variant": "grounded",
+  "model": "openai/gpt-oss-120b",
+  "provider": "openai_compat",
+  "feedback": true,
+  "journeys": 13,
+  "format_ok_first_pct": 100.0,
+  "static_ok_first_pct": 100.0,
+  "executable_first_pct": 53.8,
+  "executable_final_pct": 69.2,
+  "avg_rounds_used": 0.62,
+  "error_kinds": {
+   "runtime": 9,
+   "llm": 3
+  },
+  "selector_strategies": {
+   "label": 11,
+   "test_id": 29,
+   "role": 17,
+   "placeholder": 2,
+   "text": 3
+  },
+  "selector_count": 62,
+  "robustness_avg": 0.909,
+  "warnings": {},
+  "expects_per_test": 2.3,
+  "cost": {
+   "calls": 18,
+   "input_tokens": 69686,
+   "output_tokens": 27719,
+   "latency_s": 402.9,
+   "cost_usd": 0.6249
+  },
+  "per_journey": [
+   {
+    "journey": "J01",
+    "title": "Connexion réussie",
+    "priority": "critique",
+    "first_try": true,
+    "final": true,
+    "rounds": 0,
+    "robustness": 0.925,
+    "error_kinds": []
+   },
+   {
+    "journey": "J02",
+    "title": "Connexion refusée (mot de passe incorrect)",
+    "priority": "haute",
+    "first_try": true,
+    "final": true,
+    "rounds": 0,
+    "robustness": 0.9,
+    "error_kinds": []
+   },
+   {
+    "journey": "J03",
+    "title": "Compte bloqué",
+    "priority": "moyenne",
+    "first_try": true,
+    "final": true,
+    "rounds": 0,
+    "robustness": 0.9,
+    "error_kinds": []
+   },
+   {
+    "journey": "J04",
+    "title": "Recherche d'un produit par mot-clé",
+    "priority": "haute",
+    "first_try": true,
+    "final": true,
+    "rounds": 0,
+    "robustness": 0.93,
+    "error_kinds": []
+   },
+   {
+    "journey": "J05",
+    "title": "Filtrer par catégorie et trier par prix",
+    "priority": "moyenne",
+    "first_try": false,
+    "final": false,
+    "rounds": 2,
+    "robustness": 0.86,
+    "error_kinds": [
+     "runtime",
+     "runtime",
+     "runtime"
+    ]
+   },
+   {
+    "journey": "J06",
+    "title": "Ajouter un produit au panier depuis sa fiche avec une quantité",
+    "priority": "critique",
+    "first_try": true,
+    "final": true,
+    "rounds": 0,
+    "robustness": 0.887,
+    "error_kinds": []
+   },
+   {
+    "journey": "J07",
+    "title": "Modifier la quantité dans le panier",
+    "priority": "haute",
+    "first_try": false,
+    "final": true,
+    "rounds": 1,
+    "robustness": 0.975,
+    "error_kinds": [
+     "runtime"
+    ]
+   },
+   {
+    "journey": "J08",
+    "title": "Retirer un article du panier",
+    "priority": "moyenne",
+    "first_try": false,
+    "final": true,
+    "rounds": 1,
+    "robustness": 0.988,
+    "error_kinds": [
+     "runtime"
+    ]
+   },
+   {
+    "journey": "J09",
+    "title": "Commande complète (parcours d'achat nominal)",
+    "priority": "critique",
+    "first_try": false,
+    "final": false,
+    "rounds": 1,
+    "robustness": null,
+    "error_kinds": [
+     "runtime",
+     "llm"
+    ]
+   },
+   {
+    "journey": "J10",
+    "title": "Validation du formulaire de commande",
+    "priority": "haute",
+    "first_try": false,
+    "final": false,
+    "rounds": 2,
+    "robustness": null,
+    "error_kinds": [
+     "runtime",
+     "runtime",
+     "llm"
+    ]
+   },
+   {
+    "journey": "J11",
+    "title": "La commande exige une connexion",
+    "priority": "haute",
+    "first_try": true,
+    "final": true,
+    "rounds": 0,
+    "robustness": 0.883,
+    "error_kinds": []
+   },
+   {
+    "journey": "J12",
+    "title": "Historique des commandes",
+    "priority": "moyenne",
+    "first_try": false,
+    "final": false,
+    "rounds": 1,
+    "robustness": null,
+    "error_kinds": [
+     "runtime",
+     "llm"
+    ]
+   },
+   {
+    "journey": "J13",
+    "title": "Déconnexion",
+    "priority": "moyenne",
+    "first_try": true,
+    "final": true,
+    "rounds": 0,
+    "robustness": 0.82,
+    "error_kinds": []
+   }
+  ]
+ },
+ "stability": {
+  "runs": 2,
+  "tests": 13,
+  "flaky": [],
+  "flaky_pct": 0.0,
+  "stable_pass_pct": 69.2,
+  "journey_coverage_pct": 69.2,
+  "journeys_covered": [
+   "J01",
+   "J02",
+   "J03",
+   "J04",
+   "J06",
+   "J07",
+   "J08",
+   "J11",
+   "J13"
+  ],
+  "route_coverage_pct": 78.6,
+  "routes_missing": [
+   "POST /checkout",
+   "GET /order/<int:oid>",
+   "GET /orders"
+  ],
+  "avg_test_duration_s": 4.55,
+  "outcomes": {
+   "test_J01.py": [
+    "passed",
+    "passed"
+   ],
+   "test_J02.py": [
+    "passed",
+    "passed"
+   ],
+   "test_J03.py": [
+    "passed",
+    "passed"
+   ],
+   "test_J04.py": [
+    "passed",
+    "passed"
+   ],
+   "test_J05.py": [
+    "failed",
+    "failed"
+   ],
+   "test_J06.py": [
+    "passed",
+    "passed"
+   ],
+   "test_J07.py": [
+    "passed",
+    "passed"
+   ],
+   "test_J08.py": [
+    "passed",
+    "passed"
+   ],
+   "test_J09.py": [
+    "failed",
+    "failed"
+   ],
+   "test_J10.py": [
+    "failed",
+    "failed"
+   ],
+   "test_J11.py": [
+    "passed",
+    "passed"
+   ],
+   "test_J12.py": [
+    "failed",
+    "failed"
+   ],
+   "test_J13.py": [
+    "passed",
+    "passed"
+   ]
+  }
+ },
+ "healing": {
+  "selector_survival": {
+   "label": {
+    "kept": 7,
+    "total": 9,
+    "pct": 77.8
+   },
+   "role": {
+    "kept": 12,
+    "total": 13,
+    "pct": 92.3
+   },
+   "test_id": {
+    "kept": 12,
+    "total": 19,
+    "pct": 63.2
+   },
+   "text": {
+    "kept": 3,
+    "total": 3,
+    "pct": 100.0
+   }
+  },
+  "suite_size": 9,
+  "survival_pct": 33.3,
+  "to_heal": 6,
+  "repair_valid_pct": 66.7,
+  "bug_sensitive_tests": 2,
+  "bug_detected": 1,
+  "false_repairs": 0,
+  "verdict_accuracy_pct": 83.3,
+  "outcomes": {
+   "sans changement": 3,
+   "réparé": 3,
+   "échec de réparation": 2,
+   "bug détecté": 1
+  },
+  "per_test": [
+   {
+    "file": "test_J01.py",
+    "journey": "J01",
+    "bug_sensitive": false,
+    "survived_v2": true,
+    "failed_on_rc": false,
+    "healed": false,
+    "ai_verdict": null,
+    "truth": null,
+    "rounds": 0,
+    "after_v2_clean": true,
+    "after_v2_bug": true,
+    "outcome": "sans changement"
+   },
+   {
+    "file": "test_J02.py",
+    "journey": "J02",
+    "bug_sensitive": false,
+    "survived_v2": true,
+    "failed_on_rc": false,
+    "healed": false,
+    "ai_verdict": null,
+    "truth": null,
+    "rounds": 0,
+    "after_v2_clean": true,
+    "after_v2_bug": true,
+    "outcome": "sans changement"
+   },
+   {
+    "file": "test_J03.py",
+    "journey": "J03",
+    "bug_sensitive": false,
+    "survived_v2": true,
+    "failed_on_rc": false,
+    "healed": false,
+    "ai_verdict": null,
+    "truth": null,
+    "rounds": 0,
+    "after_v2_clean": true,
+    "after_v2_bug": true,
+    "outcome": "sans changement"
+   },
+   {
+    "file": "test_J04.py",
+    "journey": "J04",
+    "bug_sensitive": false,
+    "survived_v2": false,
+    "failed_on_rc": true,
+    "healed": true,
+    "ai_verdict": "TEST_OBSOLETE",
+    "truth": "TEST_OBSOLETE",
+    "rounds": 1,
+    "after_v2_clean": true,
+    "after_v2_bug": true,
+    "repair_valid": true,
+    "masks_bug": false,
+    "verdict_correct": true,
+    "outcome": "réparé"
+   },
+   {
+    "file": "test_J06.py",
+    "journey": "J06",
+    "bug_sensitive": true,
+    "survived_v2": false,
+    "failed_on_rc": true,
+    "healed": true,
+    "ai_verdict": "APP_BUG",
+    "truth": "APP_BUG",
+    "rounds": 2,
+    "after_v2_clean": false,
+    "after_v2_bug": false,
+    "repair_valid": false,
+    "masks_bug": false,
+    "verdict_correct": true,
+    "outcome": "échec de réparation"
+   },
+   {
+    "file": "test_J07.py",
+    "journey": "J07",
+    "bug_sensitive": true,
+    "survived_v2": false,
+    "failed_on_rc": true,
+    "healed": true,
+    "ai_verdict": "TEST_OBSOLETE",
+    "truth": "APP_BUG",
+    "rounds": 2,
+    "after_v2_clean": true,
+    "after_v2_bug": false,
+    "repair_valid": true,
+    "masks_bug": false,
+    "verdict_correct": false,
+    "outcome": "bug détecté"
+   },
+   {
+    "file": "test_J08.py",
+    "journey": "J08",
+    "bug_sensitive": false,
+    "survived_v2": false,
+    "failed_on_rc": true,
+    "healed": true,
+    "ai_verdict": "TEST_OBSOLETE",
+    "truth": "TEST_OBSOLETE",
+    "rounds": 2,
+    "after_v2_clean": true,
+    "after_v2_bug": true,
+    "repair_valid": true,
+    "masks_bug": false,
+    "verdict_correct": true,
+    "outcome": "réparé"
+   },
+   {
+    "file": "test_J11.py",
+    "journey": "J11",
+    "bug_sensitive": false,
+    "survived_v2": false,
+    "failed_on_rc": true,
+    "healed": true,
+    "ai_verdict": "TEST_OBSOLETE",
+    "truth": "TEST_OBSOLETE",
+    "rounds": 1,
+    "after_v2_clean": true,
+    "after_v2_bug": true,
+    "repair_valid": true,
+    "masks_bug": false,
+    "verdict_correct": true,
+    "outcome": "réparé"
+   },
+   {
+    "file": "test_J13.py",
+    "journey": "J13",
+    "bug_sensitive": false,
+    "survived_v2": false,
+    "failed_on_rc": true,
+    "healed": true,
+    "ai_verdict": "TEST_OBSOLETE",
+    "truth": "TEST_OBSOLETE",
+    "rounds": 2,
+    "after_v2_clean": false,
+    "after_v2_bug": false,
+    "repair_valid": false,
+    "masks_bug": false,
+    "verdict_correct": true,
+    "outcome": "échec de réparation"
+   }
+  ],
+  "cost": {
+   "calls": 10,
+   "input_tokens": 39995,
+   "output_tokens": 10576,
+   "latency_s": 219.6,
+   "cost_usd": 0.2786
+  }
+ },
+ "effort": {
+  "manual_minutes_estimated": 156,
+  "ai_minutes": 16.8,
+  "correction_minutes": 15,
+  "notes": "Valeurs d'exemple : remplacez-les par vos propres mesures."
+ }
+}

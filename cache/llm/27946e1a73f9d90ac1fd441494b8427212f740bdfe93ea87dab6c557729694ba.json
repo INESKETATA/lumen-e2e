@@ -1,0 +1,10 @@
+{
+ "model": "demo-cassettes",
+ "provider": "manual",
+ "system": "<!-- prompt_id: gen-naive-v1 -->\nTu es un ingénieur en automatisation de tests. Écris des tests Playwright en Python (pytest, API synchrone,\nfixture `page` avec base_url configurée).\n\nRéponds uniquement avec un objet JSON :\n{\"journey_id\": \"...\", \"test_name\": \"test_...\", \"code\": \"<module Python complet>\", \"selectors\": [], \"assumptions\": []}\n",
+ "user": "Écris un test end-to-end pour ce parcours d'une boutique en ligne appelée NovaShop.\n\nJ08 — Retirer un article du panier\nÉtapes :\n1. Ajouter « Lampe de bureau LED » au panier\n2. Ouvrir le panier et retirer l'article\nRésultats attendus :\n- Le message « Votre panier est vide. » est affiché\n\nComptes de test :\nvalid:\n  email: alice@novashop.test\n  password: Password123!\n  name: Alice Ben Salah\nlocked:\n  email: locked@novashop.test\n  password: Password123!\n",
+ "response": "```json\n{\n  \"journey_id\": \"J08\",\n  \"test_name\": \"test_retirer_article_panier\",\n  \"code\": \"import re\\nfrom playwright.sync_api import Page, expect\\n\\n\\ndef test_retirer_article_panier(page: Page):\\n    page.goto(\\\"/products\\\")\\n    page.locator(\\\".product-card\\\", has_text=\\\"Lampe de bureau LED\\\").locator(\\\"button\\\").click()\\n    page.wait_for_timeout(500)\\n    page.goto(\\\"/cart\\\")\\n    page.click(\\\"text=Supprimer\\\")\\n    expect(page.locator(\\\"text=Votre panier est vide.\\\")).to_be_visible()\\n\",\n  \"selectors\": [],\n  \"assumptions\": [\n    \"Sélecteurs supposés à partir des conventions usuelles.\"\n  ]\n}\n```",
+ "input_tokens": 199,
+ "output_tokens": 151,
+ "latency_s": 0.001
+}

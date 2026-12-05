@@ -1,0 +1,124 @@
+{
+ "runs": 2,
+ "outcomes": {
+  "test_J01.py": [
+   "failed",
+   "failed"
+  ],
+  "test_J02.py": [
+   "failed",
+   "failed"
+  ],
+  "test_J03.py": [
+   "failed",
+   "failed"
+  ],
+  "test_J04.py": [
+   "failed",
+   "failed"
+  ],
+  "test_J05.py": [
+   "failed",
+   "failed"
+  ],
+  "test_J07.py": [
+   "error",
+   "error"
+  ],
+  "test_J08.py": [
+   "error",
+   "error"
+  ],
+  "test_J09.py": [
+   "failed",
+   "failed"
+  ],
+  "test_J10.py": [
+   "error",
+   "error"
+  ],
+  "test_J12.py": [
+   "failed",
+   "failed"
+  ],
+  "test_J13.py": [
+   "error",
+   "error"
+  ]
+ },
+ "durations": {
+  "test_J01.py": [
+   2.116,
+   1.756
+  ],
+  "test_J02.py": [
+   10.553,
+   10.271
+  ],
+  "test_J03.py": [
+   8.026,
+   7.507
+  ],
+  "test_J04.py": [
+   7.571,
+   7.248
+  ],
+  "test_J05.py": [
+   7.55,
+   7.24
+  ],
+  "test_J07.py": [
+   10.604,
+   10.268
+  ],
+  "test_J08.py": [
+   8.139,
+   7.575
+  ],
+  "test_J09.py": [
+   8.054,
+   7.531
+  ],
+  "test_J10.py": [
+   10.639,
+   10.361
+  ],
+  "test_J12.py": [
+   10.698,
+   10.395
+  ],
+  "test_J13.py": [
+   10.171,
+   9.53
+  ]
+ },
+ "routes_visited": {
+  "GET /login": 14,
+  "POST /login": 10,
+  "GET /products": 12,
+  "GET /api/products": 12,
+  "GET /": 4
+ },
+ "routes_reference": [
+  "GET /login",
+  "POST /login",
+  "POST /logout",
+  "GET /products",
+  "GET /api/products",
+  "GET /product/<int:pid>",
+  "POST /api/cart",
+  "GET /cart",
+  "POST /cart/update/<int:pid>",
+  "POST /cart/remove/<int:pid>",
+  "GET /checkout",
+  "POST /checkout",
+  "GET /order/<int:oid>",
+  "GET /orders"
+ ],
+ "routes_covered": [
+  "GET /login",
+  "POST /login",
+  "GET /products",
+  "GET /api/products"
+ ]
+}

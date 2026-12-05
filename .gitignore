@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+cache/pending/
+runs/*/traces_*/
+runs/*/junit/
+runs/*/routes.log
+test-results/
+.env
+
+.venv/
+runs_*/

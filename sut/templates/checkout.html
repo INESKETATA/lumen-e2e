@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Commande{% endblock %}
+{% macro field(name, label, type="text", placeholder="") -%}
+  <label for="{{ name }}">{{ label }}</label>
+  <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ form.get(name, '') }}"
+         placeholder="{{ placeholder }}" {% if errors.get(name) %}aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}>
+  {% if errors.get(name) %}<p class="field-error" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}
+{%- endmacro %}
+{% block content %}
+<div class="checkout">
+<section class="card">
+  {% if step == 'single' %}
+    <h1>Paiement</h1>
+    {% if errors %}<div class="error" role="alert">Veuillez corriger les erreurs du formulaire.</div>{% endif %}
+    <form method="post" novalidate>
+      <fieldset><legend>Adresse de livraison</legend>
+        {{ field('fullname', 'Nom complet') }}{{ field('address', 'Adresse') }}
+        {{ field('city', 'Ville') }}{{ field('zip', 'Code postal') }}
+      </fieldset>
+      <fieldset><legend>Carte bancaire</legend>
+        {{ field('card', 'Numéro de carte') }}{{ field('expiry', "Date d'expiration (MM/AA)") }}{{ field('cvv', 'CVV') }}
+      </fieldset>
+      <button class="btn primary" type="submit">Confirmer la commande</button>
+    </form>
+  {% elif step == 'shipping' %}
+    <p class="step">Étape 1 sur 2</p>
+    <h1>Livraison</h1>
+    {% if errors %}<div class="alert-v2" role="alert">Certaines informations sont invalides.</div>{% endif %}
+    <form method="post" novalidate>
+      {{ field('fullname', 'Nom complet') }}{{ field('address', 'Adresse') }}
+      {{ field('city', 'Ville') }}{{ field('zip', 'Code postal (4 chiffres)') }}
+      <button class="btn primary" type="submit">Continuer vers le paiement</button>
+    </form>
+  {% else %}
+    <p class="step">Étape 2 sur 2</p>
+    <h1>Paiement</h1>
+    {% if errors %}<div class="alert-v2" role="alert">Certaines informations sont invalides.</div>{% endif %}
+    <form method="post" novalidate>
+      {{ field('card', 'Numéro de carte') }}{{ field('expiry', "Date d'expiration (MM/AA)") }}{{ field('cvv', 'CVV') }}
+      <button class="btn primary" type="submit">Payer et confirmer</button>
+    </form>
+  {% endif %}
+</section>
+<aside class="card recap">
+  <h2>Récapitulatif</h2>
+  <ul>{% for l in lines %}<li>{{ l.qty }} × {{ l.product.name }}</li>{% endfor %}</ul>
+  <p class="total" data-testid="checkout-total">Total : {{ total|tnd }}</p>
+</aside>
+</div>
+{% endblock %}

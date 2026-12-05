@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Commandes{% endblock %}
+{% block content %}
+<h1>{{ 'Historique des commandes' if v2 else 'Mes commandes' }}</h1>
+{% if not orders %}
+  <p class="empty" data-testid="orders-empty">Vous n'avez encore passé aucune commande.</p>
+{% else %}
+<table class="table">
+  <thead><tr><th>N°</th><th>Date</th><th>Articles</th><th>Ville</th><th>Total</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr data-testid="order-row"><td>#{{ o.id }}</td><td>{{ o.date }}</td><td>{{ o.item_count }}</td><td>{{ o.city }}</td><td>{{ o.total|tnd }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

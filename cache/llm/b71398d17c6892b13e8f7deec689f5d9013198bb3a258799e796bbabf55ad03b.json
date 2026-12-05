@@ -1,0 +1,10 @@
+{
+ "model": "demo-cassettes",
+ "provider": "manual",
+ "system": "<!-- prompt_id: gen-naive-v1 -->\nTu es un ingénieur en automatisation de tests. Écris des tests Playwright en Python (pytest, API synchrone,\nfixture `page` avec base_url configurée).\n\nRéponds uniquement avec un objet JSON :\n{\"journey_id\": \"...\", \"test_name\": \"test_...\", \"code\": \"<module Python complet>\", \"selectors\": [], \"assumptions\": []}\n",
+ "user": "Écris un test end-to-end pour ce parcours d'une boutique en ligne appelée NovaShop.\n\nJ10 — Validation du formulaire de commande\nÉtapes :\n1. Se connecter, ajouter un produit au panier et aller au formulaire de commande\n2. Saisir un code postal « 12A » et valider\nRésultats attendus :\n- Le message « Le code postal doit contenir 4 chiffres. » est affiché\n- Aucune commande n'est créée (l'utilisateur reste sur le formulaire)\n\nComptes de test :\nvalid:\n  email: alice@novashop.test\n  password: Password123!\n  name: Alice Ben Salah\nlocked:\n  email: locked@novashop.test\n  password: Password123!\n",
+ "response": "```json\n{\n  \"journey_id\": \"J10\",\n  \"test_name\": \"test_validation_code_postal\",\n  \"code\": \"import re\\nfrom playwright.sync_api import Page, expect\\n\\n\\ndef test_validation_code_postal(page: Page):\\n    page.goto(\\\"/login\\\")\\n    page.fill(\\\"#email\\\", \\\"alice@novashop.test\\\")\\n    page.fill(\\\"#password\\\", \\\"Password123!\\\")\\n    page.click(\\\"button[type=submit]\\\")\\n    page.goto(\\\"/products\\\")\\n    page.locator(\\\".product-card button\\\").first.click()\\n    page.goto(\\\"/checkout\\\")\\n    page.fill(\\\"#zip\\\", \\\"12A\\\")\\n    page.click(\\\"button[type=submit]\\\")\\n    expect(page.locator(\\\"text=Le code postal doit contenir 4 chiffres.\\\")).to_be_visible()\\n    expect(page).to_have_url(re.compile(\\\".*/checkout\\\"))\\n\",\n  \"selectors\": [],\n  \"assumptions\": [\n    \"Sélecteurs supposés à partir des conventions usuelles.\"\n  ]\n}\n```",
+ "input_tokens": 233,
+ "output_tokens": 205,
+ "latency_s": 0.001
+}

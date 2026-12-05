@@ -1,0 +1,49 @@
+name: Lumen E2E — pipeline IA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "Fournisseur LLM (replay = réponses enregistrées)"
+        default: replay
+      model:
+        description: "Modèle"
+        default: demo-cassettes
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Dépendances
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Tests unitaires du pipeline
+        run: python -m pytest tests -q
+      - name: Pipeline complet (génération → exécution → réparation → rapport)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -m aitest all \
+            --provider "${{ github.event.inputs.provider || 'replay' }}" \
+            --model "${{ github.event.inputs.model || 'demo-cassettes' }}" \
+            --runs 3
+      - name: Résumé dans l'onglet Actions
+        if: always()
+        run: cat runs/grounded/results.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Artefacts (rapport, tests générés, traces Playwright)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lumen-e2e-report
+          path: runs/

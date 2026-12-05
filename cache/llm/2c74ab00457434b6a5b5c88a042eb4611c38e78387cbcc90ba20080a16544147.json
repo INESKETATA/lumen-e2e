@@ -1,0 +1,10 @@
+{
+ "model": "demo-cassettes",
+ "provider": "manual",
+ "system": "<!-- prompt_id: gen-naive-v1 -->\nTu es un ingénieur en automatisation de tests. Écris des tests Playwright en Python (pytest, API synchrone,\nfixture `page` avec base_url configurée).\n\nRéponds uniquement avec un objet JSON :\n{\"journey_id\": \"...\", \"test_name\": \"test_...\", \"code\": \"<module Python complet>\", \"selectors\": [], \"assumptions\": []}\n",
+ "user": "Écris un test end-to-end pour ce parcours d'une boutique en ligne appelée NovaShop.\n\nJ01 — Connexion réussie\nÉtapes :\n1. Ouvrir la page de connexion\n2. Saisir l'e-mail et le mot de passe valides d'Alice\n3. Valider le formulaire\nRésultats attendus :\n- L'utilisateur est redirigé vers le catalogue\n- Le nom « Alice Ben Salah » est affiché dans l'en-tête\n\nComptes de test :\nvalid:\n  email: alice@novashop.test\n  password: Password123!\n  name: Alice Ben Salah\nlocked:\n  email: locked@novashop.test\n  password: Password123!\n",
+ "response": "```json\n{\n  \"journey_id\": \"J01\",\n  \"test_name\": \"test_connexion_reussie\",\n  \"code\": \"import re\\nfrom playwright.sync_api import Page, expect\\n\\n\\ndef test_connexion_reussie(page: Page):\\n    page.goto(\\\"/login\\\")\\n    page.fill(\\\"#email\\\", \\\"alice@novashop.test\\\")\\n    page.fill(\\\"#password\\\", \\\"Password123!\\\")\\n    page.click(\\\"button[type=submit]\\\")\\n    expect(page).to_have_url(re.compile(\\\".*/products\\\"))\\n    expect(page.locator(\\\"text=Alice Ben Salah\\\")).to_be_visible()\\n\",\n  \"selectors\": [],\n  \"assumptions\": [\n    \"Sélecteurs supposés à partir des conventions usuelles.\"\n  ]\n}\n```",
+ "input_tokens": 215,
+ "output_tokens": 148,
+ "latency_s": 0.0
+}

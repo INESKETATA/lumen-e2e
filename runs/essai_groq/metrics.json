@@ -1,0 +1,63 @@
+{
+ "run": "essai_groq",
+ "generation": {
+  "variant": "grounded",
+  "model": "openai/gpt-oss-120b",
+  "provider": "openai_compat",
+  "feedback": true,
+  "journeys": 2,
+  "format_ok_first_pct": 50.0,
+  "static_ok_first_pct": 50.0,
+  "executable_first_pct": 50.0,
+  "executable_final_pct": 50.0,
+  "avg_rounds_used": 0.0,
+  "error_kinds": {
+   "llm": 1
+  },
+  "selector_strategies": {
+   "label": 2,
+   "test_id": 2
+  },
+  "selector_count": 4,
+  "robustness_avg": 0.925,
+  "warnings": {},
+  "expects_per_test": 1.0,
+  "cost": {
+   "calls": 1,
+   "input_tokens": 3422,
+   "output_tokens": 943,
+   "latency_s": 3.1,
+   "cost_usd": 0.0244
+  },
+  "per_journey": [
+   {
+    "journey": "J01",
+    "title": "Connexion réussie",
+    "priority": "critique",
+    "first_try": true,
+    "final": true,
+    "rounds": 0,
+    "robustness": 0.925,
+    "error_kinds": []
+   },
+   {
+    "journey": "J09",
+    "title": "Commande complète (parcours d'achat nominal)",
+    "priority": "critique",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": null,
+    "error_kinds": [
+     "llm"
+    ]
+   }
+  ]
+ },
+ "effort": {
+  "manual_minutes_estimated": 24,
+  "ai_minutes": 0.2,
+  "correction_minutes": 15,
+  "notes": "Valeurs d'exemple : remplacez-les par vos propres mesures."
+ }
+}

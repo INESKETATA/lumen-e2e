@@ -1,0 +1,980 @@
+{
+ "variant": "naive",
+ "feedback": false,
+ "model": "openai/gpt-oss-120b",
+ "provider": "openai_compat",
+ "records": [
+  {
+   "journey": "J01",
+   "title": "Connexion réussie",
+   "priority": "critique",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : expect(page).to_have_url(lambda url: \"/catalog\" in url)   (test_J01.py, ligne 28)\n               playwright._impl._errors.Error: value must be a string or regular expression",
+     "input_tokens": 312,
+     "output_tokens": 913,
+     "latency_s": 2.93118250000407,
+     "assumptions": [
+      "Le fixture `page` est fourni par pytest‑playwright avec `base_url` configuré sur https://novashop.test",
+      "La page de connexion est accessible via le chemin relatif /login",
+      "Après connexion réussie l'utilisateur est redirigé vers une URL contenant /catalog",
+      "Le nom complet de l'utilisateur s'affiche dans un élément portant la classe CSS .user-name"
+     ],
+     "robustness": 0.15,
+     "expect_count": 2,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "locator",
+       "value": ".user-name",
+       "strategy": "css_class",
+       "weight": 0.15,
+       "line": 31
+      }
+     ],
+     "static_errors": [],
+     "duration": 3.149
+    }
+   ],
+   "file": "test_J01.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 8.26,
+   "has_code": true
+  },
+  {
+   "journey": "J02",
+   "title": "Connexion refusée (mot de passe incorrect)",
+   "priority": "haute",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : page.get_by_label(\"Email\").fill(\"alice@novashop.test\")   (test_J02.py, ligne 23)\n           playwright._impl._errors.TimeoutError: Locator.fill: Timeout 10000ms exceeded.\n           Call log:\n             - waiting for get_by_label(\"Email\")",
+     "input_tokens": 313,
+     "output_tokens": 1081,
+     "latency_s": 10.280044500017539,
+     "assumptions": [
+      "La fixture pytest `page` est fournie avec `base_url` correctement configurée.",
+      "La page de connexion est accessible via le chemin relatif `/login`.",
+      "Les champs du formulaire portent les labels exacts « Email » et « Mot de passe ».",
+      "Le bouton de soumission possède le rôle `button` et le texte « Se connecter ».",
+      "Le message d'erreur s'affiche sous forme de texte exact « Identifiants incorrects. ».",
+      "Après une tentative échouée, l'URL reste `/login` (ou se termine par `/login`)."
+     ],
+     "robustness": 0.775,
+     "expect_count": 2,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_text",
+       "value": "Identifiants incorrects.",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 31
+      },
+      {
+       "method": "get_by_label",
+       "value": "Email",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 23
+      },
+      {
+       "method": "get_by_label",
+       "value": "Mot de passe",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 25
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 27
+      }
+     ],
+     "static_errors": [],
+     "duration": 12.52
+    }
+   ],
+   "file": "test_J02.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 26.15,
+   "has_code": true
+  },
+  {
+   "journey": "J03",
+   "title": "Compte bloqué",
+   "priority": "moyenne",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : expect(error_message).to_be_visible()   (test_J03.py, ligne 20)\n       AssertionError: Locator expected to be visible\n       Actual value: None\n       Error: element(s) not found\n       Call log:\n         - Expect \"to_be_visible\" locator(\".alert-error\") with timeout 7000ms\n         - waiting for locator(\".alert-error\")\n       Aria snapshot:\n       - banner:\n         - link \"NovaShop\":\n           - /url: /products\n         - navigation \"Navigation principale\":\n           - link \"Produits\":\n             - /url: /products\n           - link \"Panier (0)\":\n             - /url: /cart\n           - link \"Se connecter\":\n             - /url: /login\n       - main:\n         - heading \"Se connecter\" [level=1]\n         - alert: Ce compte est bloqué. Contactez le support.\n         - text: E-mail\n         - textbox \"E-mail\"\n         - text: Mot de passe\n         - textbox \"Mot de passe\"\n         - button \"Se connecter\"\n         - paragraph: \"Compte de démonstration : alice@novashop.test / Password123!\"\n       - contentinfo: NovaShop — application de démonstration (v1)",
+     "input_tokens": 277,
+     "output_tokens": 853,
+     "latency_s": 2.563212699984433,
+     "assumptions": [
+      "La page de connexion est accessible via le chemin relatif '/login'.",
+      "L'input email possède l'ID 'email' et le champ mot de passe possède l'ID 'password'.",
+      "Le bouton de soumission du formulaire est un <button> avec l'attribut type='submit'.",
+      "Le message d'erreur s'affiche dans un élément portant la classe CSS '.alert-error'.",
+      "Le texte exact du message d'erreur est « Ce compte est bloqué. Contactez le support. ».",
+      "Le fixture pytest `page` est configurée avec `base_url` pointant vers l'instance de NovaShop sous test."
+     ],
+     "robustness": 0.15,
+     "expect_count": 2,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "locator",
+       "value": ".alert-error",
+       "strategy": "css_class",
+       "weight": 0.15,
+       "line": 19
+      }
+     ],
+     "static_errors": [],
+     "duration": 10.057
+    }
+   ],
+   "file": "test_J03.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 14.81,
+   "has_code": true
+  },
+  {
+   "journey": "J04",
+   "title": "Recherche d'un produit par mot-clé",
+   "priority": "haute",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : expect(page.locator(CATALOG_LINK)).to_be_visible()   (test_J04.py, ligne 26)\n       AssertionError: Locator expected to be visible\n       Actual value: None\n       Error: element(s) not found\n       Call log:\n         - Expect \"to_be_visible\" locator(\"a[href*='catalog']\") with timeout 7000ms\n         - waiting for locator(\"a[href*='catalog']\")\n       Aria snapshot:\n       - heading \"Not Found\" [level=1]\n       - paragraph: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+     "input_tokens": 289,
+     "output_tokens": 836,
+     "latency_s": 3.516668700001901,
+     "assumptions": [
+      "Le site NovaShop est accessible via la fixture `base_url` (ex. https://novashop.test).",
+      "Le catalogue est disponible à l'URL `${base_url}/catalog`.",
+      "Le champ de recherche possède l'attribut name='search'.",
+      "Le bouton de recherche possède type='submit' et name='searchButton'.",
+      "Chaque produit dans les résultats possède la classe CSS `.product-item`.",
+      "Le nom du produit est rendu dans un élément avec la classe `.product-name` à l'intérieur de `.product-item`.",
+      "Playwright pytest fixture `page` est configurée avec le `base_url` déjà appliqué."
+     ],
+     "robustness": 0.3,
+     "expect_count": 4,
+     "warnings": [
+      "Sélection par position (.nth/.first/.last)"
+     ],
+     "selectors": [
+      {
+       "method": "locator",
+       "value": "PRODUCT_ITEM",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 33
+      },
+      {
+       "method": "locator",
+       "value": "PRODUCT_NAME",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 37
+      },
+      {
+       "method": "locator",
+       "value": "CATALOG_LINK",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 26
+      }
+     ],
+     "static_errors": [],
+     "duration": 9.326
+    }
+   ],
+   "file": "test_J04.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 14.97,
+   "has_code": true
+  },
+  {
+   "journey": "J05",
+   "title": "Filtrer par catégorie et trier par prix",
+   "priority": "moyenne",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : expect(category_select).to_be_visible()   (test_J05.py, ligne 28)\n       AssertionError: Locator expected to be visible\n       Actual value: None\n       Error: element(s) not found\n       Call log:\n         - Expect \"to_be_visible\" locator(\"select#category-filter\") with timeout 7000ms\n         - waiting for locator(\"select#category-filter\")\n       Aria snapshot:\n       - heading \"Not Found\" [level=1]\n       - paragraph: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+     "input_tokens": 308,
+     "output_tokens": 1230,
+     "latency_s": 3.4893663999973796,
+     "assumptions": [
+      "The base_url fixture is configured in pytest so that page.goto('/catalog') navigates to the catalogue page of NovaShop.",
+      "Category filter is a <select> element with id 'category-filter' containing an option with visible label 'Audio'.",
+      "Sorting control is a <select> element with id 'sort-filter' containing an option with visible label 'Prix croissant' (or value 'price_asc').",
+      "Each product in the catalogue is wrapped in an element with class 'product-item'.",
+      "The product name within a product-item is in an element with class 'product-name'.",
+      "Changing the filter or sort triggers an immediate UI update without a full page reload.",
+      "Exactly four products belong to the 'Audio' category, and the cheapest one is named 'Écouteurs sans fil Buds'."
+     ],
+     "robustness": 0.225,
+     "expect_count": 4,
+     "warnings": [
+      "Sélection par position (.nth/.first/.last)"
+     ],
+     "selectors": [
+      {
+       "method": "locator",
+       "value": "select#category-filter",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 27
+      },
+      {
+       "method": "locator",
+       "value": "select#sort-filter",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 34
+      },
+      {
+       "method": "locator",
+       "value": ".product-item",
+       "strategy": "css_class",
+       "weight": 0.15,
+       "line": 44
+      },
+      {
+       "method": "locator",
+       "value": ".product-name",
+       "strategy": "css_class",
+       "weight": 0.15,
+       "line": 48
+      }
+     ],
+     "static_errors": [],
+     "duration": 9.45
+    }
+   ],
+   "file": "test_J05.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 15.26,
+   "has_code": true
+  },
+  {
+   "journey": "J06",
+   "title": "Ajouter un produit au panier depuis sa fiche avec une quantité",
+   "priority": "critique",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": false,
+     "static_ok": false,
+     "executed": false,
+     "passed": false,
+     "error_kind": "format",
+     "error": "Réponse non conforme : aucun objet JSON ni bloc de code exploitable.",
+     "input_tokens": 329,
+     "output_tokens": 1557,
+     "latency_s": 4.115243500011275
+    }
+   ],
+   "file": "test_J06.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 4.12,
+   "has_code": false
+  },
+  {
+   "journey": "J07",
+   "title": "Modifier la quantité dans le panier",
+   "priority": "haute",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": false,
+     "passed": false,
+     "error_kind": "collection",
+     "error": "Ligne du test en échec : page.fill(LOGIN_EMAIL_SELECTOR, \"alice@novashop.test\")   (test_J07.py, ligne 22)\n           playwright._impl._errors.TimeoutError: Page.fill: Timeout 10000ms exceeded.\n           Call log:\n             - waiting for locator(\"input[data-test-id='login-email']\")",
+     "input_tokens": 311,
+     "output_tokens": 1598,
+     "latency_s": 3.762708400026895,
+     "assumptions": [
+      "The base_url fixture is configured so that page.goto('/login') navigates to the login page.",
+      "Login is required before adding items to the cart; the test logs in using the valid account provided.",
+      "Each product is rendered inside a container with data-test-id='product-card' and contains the product name as visible text.",
+      "The \"Add to cart\" button inside a product card has data-test-id='add-to-cart'.",
+      "The cart can be opened via a link with data-test-id='cart-link' which leads to a URL containing '/cart'.",
+      "Cart items are displayed in a table row with data-test-id='cart-item' and contain a quantity input (data-test-id='cart-item-quantity') and a subtotal cell (data-test-id='cart-item-subtotal').",
+      "The overall cart total is displayed in an element with data-test-id='cart-total'.",
+      "Changing the quantity and pressing Enter triggers the UI to recalculate subtotals and total.",
+      "The price of \"Souris ergonomique M5\" is 119,00 TND, so a quantity of 3 yields 357,00 TND.",
+      "All monetary values are formatted with a comma as decimal separator and a space before the currency abbreviation (e.g., '357,00 TND')."
+     ],
+     "robustness": 0.3,
+     "expect_count": 6,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "locator",
+       "value": "PRODUCT_CARD_SELECTOR",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 44
+      },
+      {
+       "method": "locator",
+       "value": "ADD_TO_CART_BUTTON_SELECTOR",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 49
+      },
+      {
+       "method": "locator",
+       "value": "CART_ITEM_QUANTITY_INPUT_SELECTOR",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 61
+      },
+      {
+       "method": "locator",
+       "value": "CART_ITEM_SUBTOTAL_SELECTOR",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 69
+      },
+      {
+       "method": "locator",
+       "value": "CART_TOTAL_SELECTOR",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 72
+      },
+      {
+       "method": "locator",
+       "value": "CART_ITEM_ROW_SELECTOR",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 57
+      }
+     ],
+     "static_errors": [],
+     "duration": 12.443
+    }
+   ],
+   "file": "test_J07.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 19.05,
+   "has_code": true
+  },
+  {
+   "journey": "J08",
+   "title": "Retirer un article du panier",
+   "priority": "moyenne",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": false,
+     "passed": false,
+     "error_kind": "collection",
+     "error": "Ligne du test en échec : expect(page).to_have_url(\"/account\")   (test_J08.py, ligne 20)\n       AssertionError: Page URL expected to be 'http://127.0.0.1:5055/account'\n       Actual value: http://127.0.0.1:5055/products\n       Call log:\n         - Expect \"to_have_url\" with timeout 7000ms\n           17 × locator resolved to <html lang=\"fr\">…</html>\n              - unexpected value \"http://127.0.0.1:5055/products\"\n       Aria snapshot:\n       - banner:\n         - link \"NovaShop\":\n           - /url: /products\n         - navigation \"Navigation principale\":\n           - link \"Produits\":\n             - /url: /products\n           - link \"Panier (0)\":\n             - /url: /cart\n           - link \"Mes commandes\":\n             - /url: /orders\n           - text: Alice Ben Salah\n           - button \"Se déconnecter\"\n       - main:\n         - status: Bienvenue, Alice Ben Salah !\n         - heading \"Nos produits\" [level=1]\n         - search:\n           - text: Recherche\n           - textbox \"Recherche\":\n             - /placeholder: Rechercher un produit\n           - text: Catégorie\n           - combobox \"Catégorie\":\n             - option \"Toutes\" [selected]\n             - option \"Audio\"\n             - option \"Informatique\"\n             - option \"Maison\"\n           - text: Trier par\n           - combobox \"Trier par\":\n             - option \"Par défaut\" [selected]\n             - option \"Prix croissant\"\n             - option \"Prix décroissant\"\n             - option \"Nom\"\n           - button \"Rechercher\"\n         - paragraph: 12 produits",
+     "input_tokens": 288,
+     "output_tokens": 1545,
+     "latency_s": 3.6565342000103556,
+     "assumptions": [
+      "Le test s'exécute avec le fixture `page` fourni par Playwright‑pytest, dont `base_url` pointe vers https://novashop.test.",
+      "Page de connexion disponible à l'URL `/login`.",
+      "Après connexion réussie, l'utilisateur est redirigé vers `/account`.",
+      "La liste des produits est accessible via `/products`.",
+      "Le texte exact du produit est « Lampe de bureau LED ».",
+      "Le bouton d'ajout au panier porte le texte « Ajouter au panier ».",
+      "Le lien ou icône du panier pointe vers `/cart`.",
+      "Sur la page du panier, chaque produit est rendu dans une ligne `<tr>` contenant le nom du produit.",
+      "Le bouton de suppression d'un article porte le texte « Retirer ».",
+      "Le message affiché lorsqu'aucun article n'est présent est exactement « Votre panier est vide. ».",
+      "Aucun pop‑up ou modal supplémentaire n'intervient pendant le flux décrit."
+     ],
+     "robustness": 0.5,
+     "expect_count": 4,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "locator",
+       "value": "text=Lampe de bureau LED",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 39
+      },
+      {
+       "method": "locator",
+       "value": "tr:has-text('Lampe de bureau LED') >> button:has-text('Retirer')",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 54
+      },
+      {
+       "method": "locator",
+       "value": "text=Votre panier est vide.",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 60
+      },
+      {
+       "method": "locator",
+       "value": "button:has-text('Ajouter au panier')",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 42
+      },
+      {
+       "method": "locator",
+       "value": "tr:has-text('Lampe de bureau LED')",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 64
+      }
+     ],
+     "static_errors": [],
+     "duration": 10.028
+    }
+   ],
+   "file": "test_J08.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 16.11,
+   "has_code": true
+  },
+  {
+   "journey": "J09",
+   "title": "Commande complète (parcours d'achat nominal)",
+   "priority": "critique",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : expect(page).to_have_url(\"/account\")   (test_J09.py, ligne 21)\n       AssertionError: Page URL expected to be 'http://127.0.0.1:5055/account'\n       Actual value: http://127.0.0.1:5055/products\n       Call log:\n         - Expect \"to_have_url\" with timeout 7000ms\n           17 × locator resolved to <html lang=\"fr\">…</html>\n              - unexpected value \"http://127.0.0.1:5055/products\"\n       Aria snapshot:\n       - banner:\n         - link \"NovaShop\":\n           - /url: /products\n         - navigation \"Navigation principale\":\n           - link \"Produits\":\n             - /url: /products\n           - link \"Panier (0)\":\n             - /url: /cart\n           - link \"Mes commandes\":\n             - /url: /orders\n           - text: Alice Ben Salah\n           - button \"Se déconnecter\"\n       - main:\n         - status: Bienvenue, Alice Ben Salah !\n         - heading \"Nos produits\" [level=1]\n         - search:\n           - text: Recherche\n           - textbox \"Recherche\":\n             - /placeholder: Rechercher un produit\n           - text: Catégorie\n           - combobox \"Catégorie\":\n             - option \"Toutes\" [selected]\n             - option \"Audio\"\n             - option \"Informatique\"\n             - option \"Maison\"\n           - text: Trier par\n           - combobox \"Trier par\":\n             - option \"Par défaut\" [selected]\n             - option \"Prix croissant\"\n             - option \"Prix décroissant\"\n             - option \"Nom\"\n           - button \"Rechercher\"\n         - paragraph: 12 produits",
+     "input_tokens": 348,
+     "output_tokens": 1865,
+     "latency_s": 4.523444099992048,
+     "assumptions": [
+      "Le fixture `page` fourni par le projet a déjà `base_url` configuré sur le domaine de NovaShop.",
+      "L'URL de connexion est `/login` et, après connexion réussie, l'utilisateur est redirigé vers `/account`.",
+      "La page produit de l'enceinte portable Wave est accessible via `/products/enceinte-portable-wave` et possède un champ `input[name='quantity']` ainsi qu'un bouton `#add-to-cart`.",
+      "Le panier est consultable à l'URL `/cart` et chaque ligne produit possède l'attribut `data-product-id='wave'`.",
+      "Le bouton de passage à la caisse porte l'ID `#checkout`.",
+      "Le formulaire d'adresse utilise les champs `address_line1`, `city`, `postal_code` et un `select` pour le pays (`value='TN'` pour la Tunisie).",
+      "Le bouton pour continuer vers le paiement a l'ID `#continue-to-payment`.",
+      "Le formulaire de paiement utilise les champs `card_number`, `expiry` et `cvc` et le bouton de validation porte l'ID `#place-order`.",
+      "La page de confirmation affiche le numéro de commande dans un élément `span#order-number` et le total payé dans `span#order-total` au format `598,00 TND`.",
+      "Le produit « Enceinte portable Wave » coûte 299,00 TND unitaire, donc 2 × 299,00 = 598,00 TND."
+     ],
+     "robustness": 0.25,
+     "expect_count": 5,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "locator",
+       "value": "span#order-number",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 49
+      },
+      {
+       "method": "locator",
+       "value": "span#order-total",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 55
+      },
+      {
+       "method": "locator",
+       "value": "tr[data-product-id='wave'] td.quantity",
+       "strategy": "css_class",
+       "weight": 0.15,
+       "line": 30
+      }
+     ],
+     "static_errors": [],
+     "duration": 10.144
+    }
+   ],
+   "file": "test_J09.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 16.87,
+   "has_code": true
+  },
+  {
+   "journey": "J10",
+   "title": "Validation du formulaire de commande",
+   "priority": "haute",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": false,
+     "passed": false,
+     "error_kind": "collection",
+     "error": "Ligne du test en échec : page.click(\"text=Login\")   (test_J10.py, ligne 9)\n           playwright._impl._errors.TimeoutError: Page.click: Timeout 10000ms exceeded.\n           Call log:\n             - waiting for locator(\"text=Login\")",
+     "input_tokens": 316,
+     "output_tokens": 1520,
+     "latency_s": 3.6453697999822907,
+     "assumptions": [
+      "L'application expose une page d'accueil à '/' avec un lien ou bouton texte 'Login' menant au formulaire d'authentification.",
+      "Les champs du formulaire de connexion portent les attributs name='email' et name='password'.",
+      "Le bouton de soumission du login possède le texte 'Sign In' et redirige vers '/dashboard' après succès.",
+      "La liste des produits est accessible via '/products' et chaque produit possède un bouton texte 'Add to cart'.",
+      "Le panier est accessible via un lien avec href='/cart'.",
+      "Le bouton pour passer à la caisse porte le texte 'Proceed to checkout' et redirige vers '/checkout'.",
+      "Le champ du code postal du formulaire de commande possède l'attribut name='postalCode'.",
+      "Le bouton de validation de la commande porte le texte 'Place Order'.",
+      "En cas de code postal invalide, un message texte exact 'Le code postal doit contenir 4 chiffres.' apparaît sur la page.",
+      "Aucune redirection n'est effectuée après l'erreur ; l'URL reste '/checkout', ce qui indique qu'aucune commande n'a été créée."
+     ],
+     "robustness": 0.5,
+     "expect_count": 3,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "locator",
+       "value": "text=Le code postal doit contenir 4 chiffres.",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 35
+      }
+     ],
+     "static_errors": [],
+     "duration": 12.592
+    }
+   ],
+   "file": "test_J10.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 19.65,
+   "has_code": true
+  },
+  {
+   "journey": "J11",
+   "title": "La commande exige une connexion",
+   "priority": "haute",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": false,
+     "static_ok": false,
+     "executed": false,
+     "passed": false,
+     "error_kind": "format",
+     "error": "Réponse non conforme : aucun objet JSON ni bloc de code exploitable.",
+     "input_tokens": 302,
+     "output_tokens": 1165,
+     "latency_s": 3.652851599996211
+    }
+   ],
+   "file": "test_J11.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 3.66,
+   "has_code": false
+  },
+  {
+   "journey": "J12",
+   "title": "Historique des commandes",
+   "priority": "moyenne",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : login(email, password)   (test_J12.py, ligne 8)\n           playwright._impl._errors.TimeoutError: Page.click: Timeout 10000ms exceeded.\n           Call log:\n             - waiting for locator(\"text=Login\")",
+     "input_tokens": 284,
+     "output_tokens": 1967,
+     "latency_s": 4.907923799997661,
+     "assumptions": [
+      "A 'Login' link is present on the home page and opens the authentication form.",
+      "The test user (alice@novashop.test) has a valid, unlocked account.",
+      "The first product listed on /products has a visible 'Add to cart' button.",
+      "After clicking 'Place Order' the confirmation page displays the order number inside a <span> with class 'order-number'.",
+      "The user account menu contains a link to the order‑history page at /account/orders.",
+      "Order numbers are unique strings that can be matched with a simple text selector."
+     ],
+     "robustness": 0.317,
+     "expect_count": 3,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "locator",
+       "value": "f'text={order_number}'",
+       "strategy": "other",
+       "weight": 0.3,
+       "line": 43
+      },
+      {
+       "method": "locator",
+       "value": "text=Logout",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 12
+      },
+      {
+       "method": "locator",
+       "value": "span.order-number",
+       "strategy": "css_class",
+       "weight": 0.15,
+       "line": 35
+      }
+     ],
+     "static_errors": [],
+     "duration": 12.497
+    }
+   ],
+   "file": "test_J12.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 20.38,
+   "has_code": true
+  },
+  {
+   "journey": "J13",
+   "title": "Déconnexion",
+   "priority": "moyenne",
+   "variant": "naive",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-naive-v1",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": false,
+     "passed": false,
+     "error_kind": "collection",
+     "error": "Ligne du test en échec : expect(page).to_have_url(\"/dashboard\")   (test_J13.py, ligne 26)\n       AssertionError: Page URL expected to be 'http://127.0.0.1:5055/dashboard'\n       Actual value: http://127.0.0.1:5055/products\n       Call log:\n         - Expect \"to_have_url\" with timeout 7000ms\n           17 × locator resolved to <html lang=\"fr\">…</html>\n              - unexpected value \"http://127.0.0.1:5055/products\"\n       Aria snapshot:\n       - banner:\n         - link \"NovaShop\":\n           - /url: /products\n         - navigation \"Navigation principale\":\n           - link \"Produits\":\n             - /url: /products\n           - link \"Panier (0)\":\n             - /url: /cart\n           - link \"Mes commandes\":\n             - /url: /orders\n           - text: Alice Ben Salah\n           - button \"Se déconnecter\"\n       - main:\n         - status: Bienvenue, Alice Ben Salah !\n         - heading \"Nos produits\" [level=1]\n         - search:\n           - text: Recherche\n           - textbox \"Recherche\":\n             - /placeholder: Rechercher un produit\n           - text: Catégorie\n           - combobox \"Catégorie\":\n             - option \"Toutes\" [selected]\n             - option \"Audio\"\n             - option \"Informatique\"\n             - option \"Maison\"\n           - text: Trier par\n           - combobox \"Trier par\":\n             - option \"Par défaut\" [selected]\n             - option \"Prix croissant\"\n             - option \"Prix décroissant\"\n             - option \"Nom\"\n           - button \"Rechercher\"\n         - paragraph: 12 produits",
+     "input_tokens": 280,
+     "output_tokens": 1098,
+     "latency_s": 6.237061399995582,
+     "assumptions": [
+      "The Playwright pytest fixture provides a ``page`` object with ``base_url`` set to the NovaShop root (e.g., https://novashop.test).",
+      "Login page URL is ``/login`` and displays a form with ``input[name='email']`` and ``input[name='password']`` fields and a submit button ``button[type='submit']``.",
+      "Successful authentication redirects to ``/dashboard`` (or any authenticated landing page).",
+      "A logout button with the CSS selector ``button#logout`` is present on every authenticated page.",
+      "After logout, a visible text node exactly matching \"Vous êtes déconnecté.\" appears.",
+      "Logout redirects the user back to the login page (URL ``/login``)."
+     ],
+     "robustness": 0.567,
+     "expect_count": 5,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "locator",
+       "value": "text=Vous êtes déconnecté.",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 44
+      },
+      {
+       "method": "locator",
+       "value": "input[name='email']",
+       "strategy": "css_attr",
+       "weight": 0.6,
+       "line": 51
+      },
+      {
+       "method": "locator",
+       "value": "input[name='password']",
+       "strategy": "css_attr",
+       "weight": 0.6,
+       "line": 52
+      }
+     ],
+     "static_errors": [],
+     "duration": 10.452
+    }
+   ],
+   "file": "test_J13.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 19.55,
+   "has_code": true
+  }
+ ],
+ "llm_calls": [
+  {
+   "ts": "2026-12-05T17:20:39",
+   "step": "generate",
+   "journey": "J01",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "f7712b52d207a7cd655d16b00fe9a315cc4a95ffb28bdb8c902da4c4de615330",
+   "input_tokens": 312,
+   "output_tokens": 913,
+   "latency_s": 2.93,
+   "cost_usd": 0.01463
+  },
+  {
+   "ts": "2026-12-05T17:20:55",
+   "step": "generate",
+   "journey": "J02",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "7f21a82f696ff8c02644062cd457757b9d5ffe098666bbbdb1eb3da918f4f701",
+   "input_tokens": 313,
+   "output_tokens": 1081,
+   "latency_s": 10.28,
+   "cost_usd": 0.01715
+  },
+  {
+   "ts": "2026-12-05T17:21:13",
+   "step": "generate",
+   "journey": "J03",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "4d989b53d5c1f009f40cc401537447d5e0d2d0abe39ccc57875a0ccaf4d772c7",
+   "input_tokens": 277,
+   "output_tokens": 853,
+   "latency_s": 2.56,
+   "cost_usd": 0.01363
+  },
+  {
+   "ts": "2026-12-05T17:21:29",
+   "step": "generate",
+   "journey": "J04",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "8cf7d1802e4261d931249ebd728fd7a56ea9d80014b0942a36005cc9792bc8ca",
+   "input_tokens": 289,
+   "output_tokens": 836,
+   "latency_s": 3.52,
+   "cost_usd": 0.01341
+  },
+  {
+   "ts": "2026-12-05T17:21:44",
+   "step": "generate",
+   "journey": "J05",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "6aef12d7ed01114711afa780af395f1eb4ae40e43f687901af1c67d5a8f6c483",
+   "input_tokens": 308,
+   "output_tokens": 1230,
+   "latency_s": 3.49,
+   "cost_usd": 0.01937
+  },
+  {
+   "ts": "2026-12-05T17:22:00",
+   "step": "generate",
+   "journey": "J06",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "7cdd7761a9082cc851415accfb4806cfd2cc9ad784ae3c3d2ab4c5eb7e3f9cc5",
+   "input_tokens": 329,
+   "output_tokens": 1557,
+   "latency_s": 4.12,
+   "cost_usd": 0.02434
+  },
+  {
+   "ts": "2026-12-05T17:22:03",
+   "step": "generate",
+   "journey": "J07",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "3b123b2cba89f42e2a99c711e12093da89f30a9b3404294dc7e11366225f1901",
+   "input_tokens": 311,
+   "output_tokens": 1598,
+   "latency_s": 3.76,
+   "cost_usd": 0.0249
+  },
+  {
+   "ts": "2026-12-05T17:22:22",
+   "step": "generate",
+   "journey": "J08",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "6a9a025d1da21a7056fcffe418d2fac2bcda2f414376dbd1335ab0e1a76f0474",
+   "input_tokens": 288,
+   "output_tokens": 1545,
+   "latency_s": 3.66,
+   "cost_usd": 0.02404
+  },
+  {
+   "ts": "2026-12-05T17:22:39",
+   "step": "generate",
+   "journey": "J09",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "4871043a3c68755d57d49efcf796975df623b798bf1b54e78702e8641441d557",
+   "input_tokens": 348,
+   "output_tokens": 1865,
+   "latency_s": 4.52,
+   "cost_usd": 0.02902
+  },
+  {
+   "ts": "2026-12-05T17:22:55",
+   "step": "generate",
+   "journey": "J10",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "af0199cccefc2d1df8afacaffb01e95f6f6d6dedd4037ff2f0fe84baab667756",
+   "input_tokens": 316,
+   "output_tokens": 1520,
+   "latency_s": 3.65,
+   "cost_usd": 0.02375
+  },
+  {
+   "ts": "2026-12-05T17:23:15",
+   "step": "generate",
+   "journey": "J11",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "5832cc52dc8c5fd7243146d5e072a457dd2a146914c66358c54b7eeb7949f8ec",
+   "input_tokens": 302,
+   "output_tokens": 1165,
+   "latency_s": 3.65,
+   "cost_usd": 0.01838
+  },
+  {
+   "ts": "2026-12-05T17:23:20",
+   "step": "generate",
+   "journey": "J12",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "b63234c5ea88c5159160b24f8ce779d9ba6a497261dbbe0d36268be1ebb21ec3",
+   "input_tokens": 284,
+   "output_tokens": 1967,
+   "latency_s": 4.91,
+   "cost_usd": 0.03036
+  },
+  {
+   "ts": "2026-12-05T17:23:42",
+   "step": "generate",
+   "journey": "J13",
+   "prompt_id": "gen-naive-v1",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "e8508bf363c1a853f7e40b68f679af8bf495af98ae123bfe66d60bd3a9a02708",
+   "input_tokens": 280,
+   "output_tokens": 1098,
+   "latency_s": 6.24,
+   "cost_usd": 0.01731
+  }
+ ]
+}

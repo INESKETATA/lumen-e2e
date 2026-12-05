@@ -1,0 +1,10 @@
+{
+ "model": "demo-cassettes",
+ "provider": "manual",
+ "system": "<!-- prompt_id: gen-naive-v1 -->\nTu es un ingénieur en automatisation de tests. Écris des tests Playwright en Python (pytest, API synchrone,\nfixture `page` avec base_url configurée).\n\nRéponds uniquement avec un objet JSON :\n{\"journey_id\": \"...\", \"test_name\": \"test_...\", \"code\": \"<module Python complet>\", \"selectors\": [], \"assumptions\": []}\n",
+ "user": "Écris un test end-to-end pour ce parcours d'une boutique en ligne appelée NovaShop.\n\nJ06 — Ajouter un produit au panier depuis sa fiche avec une quantité\nÉtapes :\n1. Ouvrir la fiche du produit « Clavier mécanique K2 » depuis le catalogue\n2. Saisir la quantité 2 et ajouter au panier\n3. Ouvrir le panier\nRésultats attendus :\n- Une confirmation d'ajout est affichée\n- Le compteur du panier indique 2\n- Le total du panier est de 498,00 TND\n\nComptes de test :\nvalid:\n  email: alice@novashop.test\n  password: Password123!\n  name: Alice Ben Salah\nlocked:\n  email: locked@novashop.test\n  password: Password123!\n",
+ "response": "```json\n{\n  \"journey_id\": \"J06\",\n  \"test_name\": \"test_ajout_panier_depuis_fiche\",\n  \"code\": \"import re\\nfrom playwright.sync_api import Page, expect\\n\\n\\ndef test_ajout_panier_depuis_fiche(page: Page):\\n    page.goto(\\\"/products\\\")\\n    page.click(\\\"text=Clavier mécanique K2\\\")\\n    page.fill(\\\"input[name=quantity]\\\", \\\"2\\\")\\n    page.click(\\\"text=Ajouter au panier\\\")\\n    expect(page.locator(\\\".alert-success\\\")).to_be_visible()\\n    expect(page.locator(\\\".cart-count\\\")).to_have_text(\\\"2\\\")\\n    page.click(\\\"text=Panier\\\")\\n    expect(page.locator(\\\".cart-total\\\")).to_contain_text(\\\"498,00 TND\\\")\\n\",\n  \"selectors\": [],\n  \"assumptions\": [\n    \"Sélecteurs supposés à partir des conventions usuelles.\"\n  ]\n}\n```",
+ "input_tokens": 236,
+ "output_tokens": 179,
+ "latency_s": 0.001
+}

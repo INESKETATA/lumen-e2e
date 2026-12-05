@@ -1,0 +1,10 @@
+{
+ "model": "demo-cassettes",
+ "provider": "manual",
+ "system": "<!-- prompt_id: gen-naive-v1 -->\nTu es un ingénieur en automatisation de tests. Écris des tests Playwright en Python (pytest, API synchrone,\nfixture `page` avec base_url configurée).\n\nRéponds uniquement avec un objet JSON :\n{\"journey_id\": \"...\", \"test_name\": \"test_...\", \"code\": \"<module Python complet>\", \"selectors\": [], \"assumptions\": []}\n",
+ "user": "Écris un test end-to-end pour ce parcours d'une boutique en ligne appelée NovaShop.\n\nJ13 — Déconnexion\nÉtapes :\n1. Se connecter puis se déconnecter\nRésultats attendus :\n- Le message « Vous êtes déconnecté. » est affiché\n- L'utilisateur est sur la page de connexion\n\nComptes de test :\nvalid:\n  email: alice@novashop.test\n  password: Password123!\n  name: Alice Ben Salah\nlocked:\n  email: locked@novashop.test\n  password: Password123!\n",
+ "response": "```json\n{\n  \"journey_id\": \"J13\",\n  \"test_name\": \"test_deconnexion\",\n  \"code\": \"import re\\nfrom playwright.sync_api import Page, expect\\n\\n\\ndef test_deconnexion(page: Page):\\n    page.goto(\\\"/login\\\")\\n    page.fill(\\\"#email\\\", \\\"alice@novashop.test\\\")\\n    page.fill(\\\"#password\\\", \\\"Password123!\\\")\\n    page.click(\\\"button[type=submit]\\\")\\n    page.click(\\\"text=Déconnexion\\\")\\n    expect(page.locator(\\\"text=Vous êtes déconnecté.\\\")).to_be_visible()\\n    expect(page).to_have_url(re.compile(\\\".*/login\\\"))\\n\",\n  \"selectors\": [],\n  \"assumptions\": [\n    \"Sélecteurs supposés à partir des conventions usuelles.\"\n  ]\n}\n```",
+ "input_tokens": 193,
+ "output_tokens": 155,
+ "latency_s": 0.001
+}

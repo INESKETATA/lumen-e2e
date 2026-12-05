@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Confirmation{% endblock %}
+{% block content %}
+<section class="card narrow center">
+  <div class="check">✓</div>
+  <h1>{{ 'Commande confirmée' if v2 else 'Merci pour votre commande !' }}</h1>
+  <p>Numéro de commande : <strong data-testid="order-number">#{{ order.id }}</strong></p>
+  <p data-testid="order-total">Montant payé : {{ order.total|tnd }}</p>
+  <a class="btn" href="{{ url_for('orders') }}">{{ 'Voir l\'historique' if v2 else 'Voir mes commandes' }}</a>
+</section>
+{% endblock %}

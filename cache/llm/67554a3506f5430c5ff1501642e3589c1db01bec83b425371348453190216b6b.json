@@ -1,0 +1,10 @@
+{
+ "model": "demo-cassettes",
+ "provider": "manual",
+ "system": "<!-- prompt_id: gen-naive-v1 -->\nTu es un ingénieur en automatisation de tests. Écris des tests Playwright en Python (pytest, API synchrone,\nfixture `page` avec base_url configurée).\n\nRéponds uniquement avec un objet JSON :\n{\"journey_id\": \"...\", \"test_name\": \"test_...\", \"code\": \"<module Python complet>\", \"selectors\": [], \"assumptions\": []}\n",
+ "user": "Écris un test end-to-end pour ce parcours d'une boutique en ligne appelée NovaShop.\n\nJ11 — La commande exige une connexion\nÉtapes :\n1. Sans être connecté, ajouter un produit au panier\n2. Ouvrir le panier et lancer la commande\nRésultats attendus :\n- L'utilisateur est redirigé vers la page de connexion\n- Le message « Veuillez vous connecter pour continuer. » est affiché\n\nComptes de test :\nvalid:\n  email: alice@novashop.test\n  password: Password123!\n  name: Alice Ben Salah\nlocked:\n  email: locked@novashop.test\n  password: Password123!\n",
+ "response": "```json\n{\n  \"journey_id\": \"J11\",\n  \"test_name\": \"test_commande_exige_connexion\",\n  \"code\": \"import re\\nfrom playwright.sync_api import Page, expect\\n\\n\\ndef test_commande_exige_connexion(page: Page):\\n    page.goto(\\\"/products\\\")\\n    page.locator(\\\".product-card button\\\").first.click()\\n    page.goto(\\\"/cart\\\")\\n    page.click(\\\"text=Passer la commande\\\")\\n    expect(page).to_have_url(re.compile(\\\".*/login.*\\\"))\\n    expect(page.locator(\\\"text=Veuillez vous connecter pour continuer.\\\")).to_be_visible()\\n\",\n  \"selectors\": [],\n  \"assumptions\": [\n    \"Sélecteurs supposés à partir des conventions usuelles.\"\n  ]\n}\n```",
+ "input_tokens": 220,
+ "output_tokens": 155,
+ "latency_s": 0.001
+}

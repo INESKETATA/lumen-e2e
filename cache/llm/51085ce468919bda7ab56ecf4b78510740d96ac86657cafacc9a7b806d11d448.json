@@ -1,0 +1,10 @@
+{
+ "model": "demo-cassettes",
+ "provider": "manual",
+ "system": "<!-- prompt_id: gen-naive-v1 -->\nTu es un ingénieur en automatisation de tests. Écris des tests Playwright en Python (pytest, API synchrone,\nfixture `page` avec base_url configurée).\n\nRéponds uniquement avec un objet JSON :\n{\"journey_id\": \"...\", \"test_name\": \"test_...\", \"code\": \"<module Python complet>\", \"selectors\": [], \"assumptions\": []}\n",
+ "user": "Écris un test end-to-end pour ce parcours d'une boutique en ligne appelée NovaShop.\n\nJ07 — Modifier la quantité dans le panier\nÉtapes :\n1. Ajouter « Souris ergonomique M5 » au panier depuis le catalogue\n2. Ouvrir le panier et passer la quantité à 3\nRésultats attendus :\n- Le sous-total de la ligne est de 357,00 TND\n- Le total du panier est de 357,00 TND\n\nComptes de test :\nvalid:\n  email: alice@novashop.test\n  password: Password123!\n  name: Alice Ben Salah\nlocked:\n  email: locked@novashop.test\n  password: Password123!\n",
+ "response": "```json\n{\n  \"journey_id\": \"J07\",\n  \"test_name\": \"test_modifier_quantite_panier\",\n  \"code\": \"import re\\nfrom playwright.sync_api import Page, expect\\n\\n\\ndef test_modifier_quantite_panier(page: Page):\\n    page.goto(\\\"/products\\\")\\n    page.locator(\\\".product-card\\\", has_text=\\\"Souris ergonomique M5\\\").locator(\\\"button\\\").click()\\n    page.goto(\\\"/cart\\\")\\n    page.fill(\\\"input[name=quantity]\\\", \\\"3\\\")\\n    page.click(\\\"text=Mettre à jour\\\")\\n    expect(page.locator(\\\".subtotal\\\")).to_contain_text(\\\"357,00 TND\\\")\\n    expect(page.locator(\\\".cart-total\\\")).to_contain_text(\\\"357,00 TND\\\")\\n\",\n  \"selectors\": [],\n  \"assumptions\": [\n    \"Sélecteurs supposés à partir des conventions usuelles.\"\n  ]\n}\n```",
+ "input_tokens": 216,
+ "output_tokens": 176,
+ "latency_s": 0.0
+}

@@ -1,0 +1,57 @@
+{
+ "variant": "grounded",
+ "feedback": true,
+ "model": "gemini-3.8-flash",
+ "provider": "gemini",
+ "records": [
+  {
+   "journey": "J01",
+   "title": "Connexion réussie",
+   "priority": "critique",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": false,
+     "static_ok": false,
+     "executed": false,
+     "passed": false,
+     "error_kind": "llm",
+     "error": "HTTP 403 : {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
+    }
+   ],
+   "file": "test_J01.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 7.23,
+   "has_code": false
+  },
+  {
+   "journey": "J09",
+   "title": "Commande complète (parcours d'achat nominal)",
+   "priority": "critique",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": false,
+     "static_ok": false,
+     "executed": false,
+     "passed": false,
+     "error_kind": "llm",
+     "error": "HTTP 403 : {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://ai.google.dev/gemini-api/docs/troubleshooting#project-unavailable.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
+    }
+   ],
+   "file": "test_J09.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 2.0,
+   "has_code": false
+  }
+ ],
+ "llm_calls": []
+}

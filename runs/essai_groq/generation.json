@@ -1,0 +1,114 @@
+{
+ "variant": "grounded",
+ "feedback": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "openai_compat",
+ "records": [
+  {
+   "journey": "J01",
+   "title": "Connexion réussie",
+   "priority": "critique",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": true,
+     "error_kind": null,
+     "error": null,
+     "input_tokens": 3422,
+     "output_tokens": 943,
+     "latency_s": 3.067762299993774,
+     "assumptions": [
+      "Le bouton de connexion déclenche une redirection immédiate vers /products après un login valide."
+     ],
+     "robustness": 0.925,
+     "expect_count": 2,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_label",
+       "value": "E-mail",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 10
+      },
+      {
+       "method": "get_by_label",
+       "value": "Mot de passe",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 12
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "login-submit",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 14
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "current-user",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 18
+      }
+     ],
+     "static_errors": [],
+     "duration": 5.358
+    }
+   ],
+   "file": "test_J01.py",
+   "final_passed": true,
+   "first_try_passed": true,
+   "rounds_used": 0,
+   "wall_time_s": 9.9,
+   "has_code": true
+  },
+  {
+   "journey": "J09",
+   "title": "Commande complète (parcours d'achat nominal)",
+   "priority": "critique",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": false,
+     "static_ok": false,
+     "executed": false,
+     "passed": false,
+     "error_kind": "llm",
+     "error": "HTTP 429 : {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m36kt9bjehy8p9nbfzw5h431` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3123, Requested 6162. Please try again in 9.6375s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+    }
+   ],
+   "file": "test_J09.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 0,
+   "wall_time_s": 0.33,
+   "has_code": false
+  }
+ ],
+ "llm_calls": [
+  {
+   "ts": "2026-12-05T17:07:58",
+   "step": "generate",
+   "journey": "J01",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "2ff3a852c9cf505e0145499414160a938e8652f1f6c9c24ab61f0409819c2458",
+   "input_tokens": 3422,
+   "output_tokens": 943,
+   "latency_s": 3.07,
+   "cost_usd": 0.02441
+  }
+ ]
+}

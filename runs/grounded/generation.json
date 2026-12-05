@@ -1,0 +1,2043 @@
+{
+ "variant": "grounded",
+ "feedback": true,
+ "model": "openai/gpt-oss-120b",
+ "provider": "openai_compat",
+ "records": [
+  {
+   "journey": "J01",
+   "title": "Connexion réussie",
+   "priority": "critique",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": true,
+     "error_kind": null,
+     "error": null,
+     "input_tokens": 3422,
+     "output_tokens": 943,
+     "latency_s": 3.068,
+     "assumptions": [
+      "Le bouton de connexion déclenche une redirection immédiate vers /products après un login valide."
+     ],
+     "robustness": 0.925,
+     "expect_count": 2,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_label",
+       "value": "E-mail",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 10
+      },
+      {
+       "method": "get_by_label",
+       "value": "Mot de passe",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 12
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "login-submit",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 14
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "current-user",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 18
+      }
+     ],
+     "static_errors": [],
+     "duration": 2.614
+    }
+   ],
+   "file": "test_J01.py",
+   "final_passed": true,
+   "first_try_passed": true,
+   "rounds_used": 0,
+   "wall_time_s": 3.73,
+   "has_code": true
+  },
+  {
+   "journey": "J02",
+   "title": "Connexion refusée (mot de passe incorrect)",
+   "priority": "haute",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": true,
+     "error_kind": null,
+     "error": null,
+     "input_tokens": 1774,
+     "output_tokens": 825,
+     "latency_s": 2.3426401000178885,
+     "assumptions": [],
+     "robustness": 0.9,
+     "expect_count": 2,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_label",
+       "value": "E-mail",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 11
+      },
+      {
+       "method": "get_by_label",
+       "value": "Mot de passe",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 13
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "login-submit",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 15
+      },
+      {
+       "method": "get_by_role",
+       "value": "alert",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 17
+      }
+     ],
+     "static_errors": [],
+     "duration": 1.717
+    }
+   ],
+   "file": "test_J02.py",
+   "final_passed": true,
+   "first_try_passed": true,
+   "rounds_used": 0,
+   "wall_time_s": 5.02,
+   "has_code": true
+  },
+  {
+   "journey": "J03",
+   "title": "Compte bloqué",
+   "priority": "moyenne",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": true,
+     "error_kind": null,
+     "error": null,
+     "input_tokens": 1738,
+     "output_tokens": 976,
+     "latency_s": 2.584107300004689,
+     "assumptions": [
+      "Le message d'erreur apparaît dans un élément avec le rôle 'alert' contenant exactement le texte « Ce compte est bloqué. Contactez le support. »."
+     ],
+     "robustness": 0.9,
+     "expect_count": 1,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_label",
+       "value": "E-mail",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 11
+      },
+      {
+       "method": "get_by_label",
+       "value": "Mot de passe",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 13
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "login-submit",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 15
+      },
+      {
+       "method": "get_by_role",
+       "value": "alert",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 17
+      }
+     ],
+     "static_errors": [],
+     "duration": 1.442
+    }
+   ],
+   "file": "test_J03.py",
+   "final_passed": true,
+   "first_try_passed": true,
+   "rounds_used": 0,
+   "wall_time_s": 4.95,
+   "has_code": true
+  },
+  {
+   "journey": "J04",
+   "title": "Recherche d'un produit par mot-clé",
+   "priority": "haute",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": true,
+     "error_kind": null,
+     "error": null,
+     "input_tokens": 3130,
+     "output_tokens": 1244,
+     "latency_s": 3.2700581999961287,
+     "assumptions": [
+      "Le champ de recherche possède le libellé \\\"Recherche\\\" et le bouton porte le nom \\\"Rechercher\\\".",
+      "La recherche est insensible à la casse et renvoie exactement les produits correspondants."
+     ],
+     "robustness": 0.93,
+     "expect_count": 2,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_test_id",
+       "value": "product-card",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 16
+      },
+      {
+       "method": "get_by_label",
+       "value": "Recherche",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 11
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 12
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "product-card",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 14
+      },
+      {
+       "method": "get_by_role",
+       "value": "heading",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 17
+      }
+     ],
+     "static_errors": [],
+     "duration": 2.821
+    }
+   ],
+   "file": "test_J04.py",
+   "final_passed": true,
+   "first_try_passed": true,
+   "rounds_used": 0,
+   "wall_time_s": 6.97,
+   "has_code": true
+  },
+  {
+   "journey": "J05",
+   "title": "Filtrer par catégorie et trier par prix",
+   "priority": "moyenne",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : page.get_by_label(\"Email\").fill(\"alice@novashop.test\")   (test_J05.py, ligne 10)\n           playwright._impl._errors.TimeoutError: Locator.fill: Timeout 10000ms exceeded.\n           Call log:\n             - waiting for get_by_label(\"Email\")",
+     "input_tokens": 3149,
+     "output_tokens": 2068,
+     "latency_s": 33.89795710000908,
+     "assumptions": [
+      "Login page contains fields labeled 'Email' and 'Password' and a button 'Se connecter'.",
+      "After successful login, navigating to '/products' displays the catalogue.",
+      "Select elements can be interacted with via select_option(label=...)."
+     ],
+     "robustness": 0.9,
+     "expect_count": 3,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_label",
+       "value": "Email",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 10
+      },
+      {
+       "method": "get_by_label",
+       "value": "Password",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 11
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 12
+      },
+      {
+       "method": "get_by_label",
+       "value": "Catégorie",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 16
+      },
+      {
+       "method": "get_by_label",
+       "value": "Trier par",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 18
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 20
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "product-card",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 22
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "result-count",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 24
+      },
+      {
+       "method": "get_by_role",
+       "value": "heading",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 26
+      }
+     ],
+     "static_errors": [],
+     "duration": 11.7
+    },
+    {
+     "attempt": 1,
+     "prompt_id": "fix-v2",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : page.get_by_role(\"textbox\", name=\"Email\").fill(\"alice@novashop.test\")   (test_J05.py, ligne 9)\n           playwright._impl._errors.TimeoutError: Locator.fill: Timeout 10000ms exceeded.\n           Call log:\n             - waiting for get_by_role(\"textbox\", name=\"Email\")",
+     "input_tokens": 3557,
+     "output_tokens": 1691,
+     "latency_s": 28.113142399990465,
+     "assumptions": [
+      "Les champs de connexion sont accessibles via le rôle 'textbox' avec les noms accessibles 'Email' et 'Password'."
+     ],
+     "robustness": 0.92,
+     "expect_count": 4,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_role",
+       "value": "textbox",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 9
+      },
+      {
+       "method": "get_by_role",
+       "value": "textbox",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 10
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 11
+      },
+      {
+       "method": "get_by_label",
+       "value": "Catégorie",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 17
+      },
+      {
+       "method": "get_by_label",
+       "value": "Trier par",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 19
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 21
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "current-user",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 13
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "product-card",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 23
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "result-count",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 25
+      },
+      {
+       "method": "get_by_role",
+       "value": "heading",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 27
+      }
+     ],
+     "static_errors": [],
+     "duration": 11.531
+    },
+    {
+     "attempt": 2,
+     "prompt_id": "fix-v2",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : page.get_by_placeholder(\"Email\").fill(\"alice@novashop.test\")   (test_J05.py, ligne 9)\n           playwright._impl._errors.TimeoutError: Locator.fill: Timeout 10000ms exceeded.\n           Call log:\n             - waiting for get_by_placeholder(\"Email\")",
+     "input_tokens": 3605,
+     "output_tokens": 1377,
+     "latency_s": 25.3685721999791,
+     "assumptions": [
+      "Les champs de connexion sont identifiés par les placeholders « Email » et « Password »."
+     ],
+     "robustness": 0.86,
+     "expect_count": 4,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_placeholder",
+       "value": "Email",
+       "strategy": "placeholder",
+       "weight": 0.6,
+       "line": 9
+      },
+      {
+       "method": "get_by_placeholder",
+       "value": "Password",
+       "strategy": "placeholder",
+       "weight": 0.6,
+       "line": 10
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 11
+      },
+      {
+       "method": "get_by_label",
+       "value": "Catégorie",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 17
+      },
+      {
+       "method": "get_by_label",
+       "value": "Trier par",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 19
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 21
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "current-user",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 13
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "product-card",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 23
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "result-count",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 25
+      },
+      {
+       "method": "get_by_role",
+       "value": "heading",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 27
+      }
+     ],
+     "static_errors": [],
+     "duration": 11.578
+    }
+   ],
+   "file": "test_J05.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 2,
+   "wall_time_s": 127.28,
+   "has_code": true
+  },
+  {
+   "journey": "J06",
+   "title": "Ajouter un produit au panier depuis sa fiche avec une quantité",
+   "priority": "critique",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": true,
+     "error_kind": null,
+     "error": null,
+     "input_tokens": 4027,
+     "output_tokens": 2141,
+     "latency_s": 28.910929800011218,
+     "assumptions": [
+      "Le message de confirmation d'ajout contient le texte « Produit ajouté au panier ».",
+      "Le lien du panier possède le data‑testid \"nav-cart\" et son texte se met à jour (ex. \"Panier (2)\").",
+      "Le total du panier est affiché dans un élément avec le data‑testid \"cart-total\" au format \"Total : 498,00 TND\"."
+     ],
+     "robustness": 0.887,
+     "expect_count": 4,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_role",
+       "value": "link",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 11
+      },
+      {
+       "method": "get_by_role",
+       "value": "spinbutton",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 15
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 17
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 23
+      },
+      {
+       "method": "get_by_role",
+       "value": "heading",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 13
+      },
+      {
+       "method": "get_by_text",
+       "value": "re.compile('Produit ajouté au panier', re.I)",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 19
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 21
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-total",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 25
+      }
+     ],
+     "static_errors": [],
+     "duration": 4.517
+    }
+   ],
+   "file": "test_J06.py",
+   "final_passed": true,
+   "first_try_passed": true,
+   "rounds_used": 0,
+   "wall_time_s": 34.59,
+   "has_code": true
+  },
+  {
+   "journey": "J07",
+   "title": "Modifier la quantité dans le panier",
+   "priority": "haute",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : cart_line.get_by_label(\"Quantité pour Souris ergonomique M5\").fill(\"3\")   (test_J07.py, ligne 15)\n           playwright._impl._errors.TimeoutError: Locator.fill: Timeout 10000ms exceeded.\n           Call log:\n             - waiting for get_by_test_id(\"cart-line-3\").get_by_label(\"Quantité pour Souris ergonomique M5\")",
+     "input_tokens": 3714,
+     "output_tokens": 1710,
+     "latency_s": 37.25822459999472,
+     "assumptions": [
+      "L'utilisateur est déjà authentifié (fixture ou session pré‑établie).",
+      "Le bouton \"Ajouter au panier\" de la souris ergonomique M5 possède le data‑testid 'add-to-cart-3'.",
+      "Dans le panier, la ligne correspondant au produit id 3 possède le data‑testid 'cart-line-3' et le sous‑total a le data‑testid 'line-subtotal'.",
+      "Le champ de quantité porte le label exact 'Quantité pour Souris ergonomique M5'."
+     ],
+     "robustness": 0.964,
+     "expect_count": 2,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_test_id",
+       "value": "cart-line-3",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 14
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "add-to-cart-3",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 10
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 12
+      },
+      {
+       "method": "get_by_label",
+       "value": "Quantité pour Souris ergonomique M5",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 15
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 16
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "line-subtotal",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 18
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-total",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 20
+      }
+     ],
+     "static_errors": [],
+     "duration": 13.685
+    },
+    {
+     "attempt": 1,
+     "prompt_id": "fix-v2",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": true,
+     "error_kind": null,
+     "error": null,
+     "input_tokens": 4086,
+     "output_tokens": 1050,
+     "latency_s": 26.601625100011006,
+     "assumptions": [
+      "Le champ de quantité est exposé avec le rôle 'spinbutton' et le nom 'Quantité pour Souris ergonomique M5', donc on utilise get_by_role au lieu de get_by_label."
+     ],
+     "robustness": 0.975,
+     "expect_count": 4,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_test_id",
+       "value": "cart-line-3",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 16
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "add-to-cart-3",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 10
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 14
+      },
+      {
+       "method": "get_by_role",
+       "value": "spinbutton",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 19
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 20
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 12
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "line-subtotal",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 22
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-total",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 24
+      }
+     ],
+     "static_errors": [],
+     "duration": 4.408
+    }
+   ],
+   "file": "test_J07.py",
+   "final_passed": true,
+   "first_try_passed": false,
+   "rounds_used": 1,
+   "wall_time_s": 84.98,
+   "has_code": true
+  },
+  {
+   "journey": "J08",
+   "title": "Retirer un article du panier",
+   "priority": "moyenne",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : expect(page.get_by_test_id(\"cart-line-9\")).to_be_visible()   (test_J08.py, ligne 14)\n       AssertionError: Locator expected to be visible\n       Actual value: None\n       Error: element(s) not found\n       Call log:\n         - Expect \"to_be_visible\" get_by_test_id(\"cart-line-9\") with timeout 7000ms\n         - waiting for get_by_test_id(\"cart-line-9\")\n       Aria snapshot:\n       - banner:\n         - link \"NovaShop\":\n           - /url: /products\n         - navigation \"Navigation principale\":\n           - link \"Produits\":\n             - /url: /products\n           - link \"Panier (0)\":\n             - /url: /cart\n           - link \"Se connecter\":\n             - /url: /login\n       - main:\n         - heading \"Mon panier\" [level=1]\n         - paragraph: Votre panier est vide.\n         - link \"Continuer mes achats\":\n       - contentinfo: NovaShop — application de démonstration (v1)",
+     "input_tokens": 3889,
+     "output_tokens": 1595,
+     "latency_s": 25.256143099977635,
+     "assumptions": [
+      "Le bouton \"Ajouter au panier\" de la Lampe de bureau LED possède le data‑testid 'add-to-cart-9'.",
+      "Après l'ajout, la ligne du produit dans le panier possède le data‑testid 'cart-line-9'.",
+      "Le lien du panier possède le data‑testid 'nav-cart' et son texte se met à jour dynamiquement (ex. \"Panier (0)\")."
+     ],
+     "robustness": 0.986,
+     "expect_count": 3,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_test_id",
+       "value": "add-to-cart-9",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 10
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 12
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 16
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-line-9",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 14
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-empty",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 18
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 20
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-line-9",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 16
+      }
+     ],
+     "static_errors": [],
+     "duration": 10.492
+    },
+    {
+     "attempt": 1,
+     "prompt_id": "fix-v2",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": true,
+     "error_kind": null,
+     "error": null,
+     "input_tokens": 4401,
+     "output_tokens": 1387,
+     "latency_s": 32.938261899980716,
+     "assumptions": [
+      "Le compteur du panier doit être mis à jour avant d'ouvrir le panier ; on attend donc que le texte \"Panier (1)\" apparaisse."
+     ],
+     "robustness": 0.988,
+     "expect_count": 4,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_test_id",
+       "value": "add-to-cart-9",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 10
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 14
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 18
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 12
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-line-9",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 16
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-empty",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 20
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 22
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-line-9",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 18
+      }
+     ],
+     "static_errors": [],
+     "duration": 3.632
+    }
+   ],
+   "file": "test_J08.py",
+   "final_passed": true,
+   "first_try_passed": false,
+   "rounds_used": 1,
+   "wall_time_s": 74.75,
+   "has_code": true
+  },
+  {
+   "journey": "J09",
+   "title": "Commande complète (parcours d'achat nominal)",
+   "priority": "critique",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : expect(page.get_by_test_id(\"cart-total\")).to_have_text(\"Total : 598,00 TND\")   (test_J09.py, ligne 21)\n       AssertionError: Locator expected to have text 'Total : 598,00 TND'\n       Actual value: None\n       Error: element(s) not found\n       Call log:\n         - Expect \"to_have_text\" get_by_test_id(\"cart-total\") with timeout 7000ms\n         - waiting for get_by_test_id(\"cart-total\")\n       Aria snapshot:\n       - banner:\n         - link \"NovaShop\":\n           - /url: /products\n         - navigation \"Navigation principale\":\n           - link \"Produits\":\n             - /url: /products\n           - link \"Panier (0)\":\n             - /url: /cart\n           - link \"Mes commandes\":\n             - /url: /orders\n           - text: Alice Ben Salah\n           - button \"Se déconnecter\"\n       - main:\n         - heading \"Mon panier\" [level=1]\n         - paragraph: Votre panier est vide.\n         - link \"Continuer mes achats\":\n       - contentinfo: NovaShop — application de démonstration (v1)",
+     "input_tokens": 5219,
+     "output_tokens": 2135,
+     "latency_s": 46.56768310000189,
+     "assumptions": [
+      "La page de détail du produit utilise le même data‑testid 'detail-add' pour le bouton d'ajout au panier et le même label 'Quantité' pour le champ de quantité.",
+      "Après avoir cliqué sur \"Ajouter au panier\" avec la quantité renseignée, le panier reflète immédiatement la bonne quantité et le total.",
+      "Le numéro de commande est affiché dans un élément <strong> avec data-testid='order-number' et suit le format \"#<digits>\"."
+     ],
+     "robustness": 0.905,
+     "expect_count": 3,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_label",
+       "value": "E-mail",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 9
+      },
+      {
+       "method": "get_by_label",
+       "value": "Mot de passe",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 10
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "login-submit",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 11
+      },
+      {
+       "method": "get_by_role",
+       "value": "link",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 15
+      },
+      {
+       "method": "get_by_label",
+       "value": "Quantité",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 16
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "detail-add",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 17
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 20
+      },
+      {
+       "method": "get_by_role",
+       "value": "link",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 24
+      },
+      {
+       "method": "get_by_label",
+       "value": "Nom complet",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 25
+      },
+      {
+       "method": "get_by_label",
+       "value": "Adresse",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 26
+      },
+      {
+       "method": "get_by_label",
+       "value": "Ville",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 27
+      },
+      {
+       "method": "get_by_label",
+       "value": "Code postal",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 28
+      },
+      {
+       "method": "get_by_label",
+       "value": "Numéro de carte",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 29
+      },
+      {
+       "method": "get_by_label",
+       "value": "Date d'expiration (MM/AA)",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 30
+      },
+      {
+       "method": "get_by_label",
+       "value": "CVV",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 31
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 32
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-total",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 21
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "order-number",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 35
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "order-total",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 36
+      }
+     ],
+     "static_errors": [],
+     "duration": 11.066
+    },
+    {
+     "attempt": 1,
+     "prompt_id": "fix-v2",
+     "format_ok": false,
+     "static_ok": false,
+     "executed": false,
+     "passed": false,
+     "error_kind": "llm",
+     "error": "HTTP 413 : {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m36kt9bjehy8p9nbfzw5h431` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8097, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+    }
+   ],
+   "file": "test_J09.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 1,
+   "wall_time_s": 80.56,
+   "has_code": true
+  },
+  {
+   "journey": "J10",
+   "title": "Validation du formulaire de commande",
+   "priority": "haute",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : page.get_by_role(\"link\", name=\"Passer la commande\").click()   (test_J10.py, ligne 18)\n           playwright._impl._errors.TimeoutError: Locator.click: Timeout 10000ms exceeded.\n           Call log:\n             - waiting for get_by_role(\"link\", name=\"Passer la commande\")",
+     "input_tokens": 5329,
+     "output_tokens": 1968,
+     "latency_s": 5.328323999972781,
+     "assumptions": [
+      "Après connexion l'utilisateur est redirigé vers /products.",
+      "Cliquer deux fois sur le bouton \"Ajouter au panier\" pour l'enceinte portable Wave crée une ligne avec quantité 2 dans le panier.",
+      "Le lien \"Passer la commande\" est identifié par le rôle link avec le nom exact \"Passer la commande\"."
+     ],
+     "robustness": 0.885,
+     "expect_count": 3,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_label",
+       "value": "E-mail",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 10
+      },
+      {
+       "method": "get_by_label",
+       "value": "Mot de passe",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 11
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "login-submit",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 12
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "add-to-cart-7",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 14
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "add-to-cart-7",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 15
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 17
+      },
+      {
+       "method": "get_by_role",
+       "value": "link",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 18
+      },
+      {
+       "method": "get_by_label",
+       "value": "Code postal",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 22
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 23
+      },
+      {
+       "method": "get_by_text",
+       "value": "Le code postal doit contenir 4 chiffres.",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 25
+      }
+     ],
+     "static_errors": [],
+     "duration": 16.054
+    },
+    {
+     "attempt": 1,
+     "prompt_id": "fix-v2",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : expect(page.get_by_test_id(\"nav-cart\")).to_have_text(re.compile(r\"Panier \\(2\\)\"))   (test_J10.py, ligne 19)\n       AssertionError: Locator expected to have text 're.compile('Panier \\\\(2\\\\)')'\n       Actual value: Panier (1)\n       Call log:\n         - Expect \"to_have_text\" get_by_test_id(\"nav-cart\") with timeout 7000ms\n         - waiting for get_by_test_id(\"nav-cart\")\n           5 × locator resolved to <a href=\"/cart\" data-testid=\"nav-cart\">…</a>\n             - unexpected value \"Panier (0)\"\n           13 × locator resolved to <a href=\"/cart\" data-testid=\"nav-cart\">…</a>\n              - unexpected value \"Panier (1)\"\n       Aria snapshot:\n       - link \"Panier (1)\":\n         - /url: /cart",
+     "input_tokens": 5770,
+     "output_tokens": 1059,
+     "latency_s": 37.834246200014604,
+     "assumptions": [
+      "Le lien \"Passer la commande\" devient visible après la navigation vers /cart, il faut donc attendre explicitement avant le clic."
+     ],
+     "robustness": 0.895,
+     "expect_count": 7,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_role",
+       "value": "link",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 25
+      },
+      {
+       "method": "get_by_label",
+       "value": "E-mail",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 9
+      },
+      {
+       "method": "get_by_label",
+       "value": "Mot de passe",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 10
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "login-submit",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 11
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "add-to-cart-7",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 16
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "add-to-cart-7",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 17
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 22
+      },
+      {
+       "method": "get_by_label",
+       "value": "Code postal",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 32
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 33
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 19
+      },
+      {
+       "method": "get_by_text",
+       "value": "Le code postal doit contenir 4 chiffres.",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 35
+      }
+     ],
+     "static_errors": [],
+     "duration": 12.198
+    },
+    {
+     "attempt": 2,
+     "prompt_id": "fix-v2",
+     "format_ok": false,
+     "static_ok": false,
+     "executed": false,
+     "passed": false,
+     "error_kind": "llm",
+     "error": "HTTP 413 : {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m36kt9bjehy8p9nbfzw5h431` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8155, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+    }
+   ],
+   "file": "test_J10.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 2,
+   "wall_time_s": 76.18,
+   "has_code": true
+  },
+  {
+   "journey": "J11",
+   "title": "La commande exige une connexion",
+   "priority": "haute",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": true,
+     "error_kind": null,
+     "error": null,
+     "input_tokens": 3999,
+     "output_tokens": 1446,
+     "latency_s": 17.76286690001143,
+     "assumptions": [
+      "Le bouton \"Ajouter au panier\" met à jour immédiatement le compteur du panier affiché dans l'élément data-testid='nav-cart'.",
+      "Le lien \"Passer la commande\" redirige automatiquement vers /login lorsqu'aucun utilisateur n'est connecté."
+     ],
+     "robustness": 0.883,
+     "expect_count": 4,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_test_id",
+       "value": "add-to-cart-7",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 11
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 15
+      },
+      {
+       "method": "get_by_role",
+       "value": "link",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 19
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 13
+      },
+      {
+       "method": "get_by_role",
+       "value": "link",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 17
+      },
+      {
+       "method": "get_by_text",
+       "value": "Veuillez vous connecter pour continuer.",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 23
+      }
+     ],
+     "static_errors": [],
+     "duration": 14.114
+    }
+   ],
+   "file": "test_J11.py",
+   "final_passed": true,
+   "first_try_passed": true,
+   "rounds_used": 0,
+   "wall_time_s": 34.78,
+   "has_code": true
+  },
+  {
+   "journey": "J12",
+   "title": "Historique des commandes",
+   "priority": "moyenne",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": false,
+     "error_kind": "runtime",
+     "error": "Ligne du test en échec : page.get_by_label(\"Quantité pour Enceinte portable Wave\").fill(\"2\")   (test_J12.py, ligne 21)\n           playwright._impl._errors.TimeoutError: Locator.fill: Timeout 10000ms exceeded.\n           Call log:\n             - waiting for get_by_label(\"Quantité pour Enceinte portable Wave\")",
+     "input_tokens": 5206,
+     "output_tokens": 3203,
+     "latency_s": 28.454451199999312,
+     "assumptions": [
+      "Le numéro de commande est dynamique et peut être récupéré via le texte du strong[data-testid='order-number'] après la confirmation.",
+      "Le panier met à jour le sous‑total et le total immédiatement après la mise à jour de la quantité.",
+      "Le lien \"Voir mes commandes\" est présent sur la page de confirmation."
+     ],
+     "robustness": 0.924,
+     "expect_count": 6,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_label",
+       "value": "E-mail",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 11
+      },
+      {
+       "method": "get_by_label",
+       "value": "Mot de passe",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 12
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "login-submit",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 13
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "add-to-cart-7",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 17
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 19
+      },
+      {
+       "method": "get_by_label",
+       "value": "Quantité pour Enceinte portable Wave",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 21
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 22
+      },
+      {
+       "method": "get_by_role",
+       "value": "link",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 27
+      },
+      {
+       "method": "get_by_label",
+       "value": "Nom complet",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 29
+      },
+      {
+       "method": "get_by_label",
+       "value": "Adresse",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 30
+      },
+      {
+       "method": "get_by_label",
+       "value": "Ville",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 31
+      },
+      {
+       "method": "get_by_label",
+       "value": "Code postal",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 32
+      },
+      {
+       "method": "get_by_label",
+       "value": "Numéro de carte",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 34
+      },
+      {
+       "method": "get_by_label",
+       "value": "Date d'expiration (MM/AA)",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 35
+      },
+      {
+       "method": "get_by_label",
+       "value": "CVV",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 36
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 38
+      },
+      {
+       "method": "get_by_role",
+       "value": "link",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 43
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "nav-cart",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 15
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "line-subtotal",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 24
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-total",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 25
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "order-number",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 41
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "order-row",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 45
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "order-row",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 46
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "cart-line-7",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 22
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "order-number",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 40
+      }
+     ],
+     "static_errors": [],
+     "duration": 16.383
+    },
+    {
+     "attempt": 1,
+     "prompt_id": "fix-v2",
+     "format_ok": false,
+     "static_ok": false,
+     "executed": false,
+     "passed": false,
+     "error_kind": "llm",
+     "error": "HTTP 413 : {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m36kt9bjehy8p9nbfzw5h431` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9171, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+    }
+   ],
+   "file": "test_J12.py",
+   "final_passed": false,
+   "first_try_passed": false,
+   "rounds_used": 1,
+   "wall_time_s": 48.73,
+   "has_code": true
+  },
+  {
+   "journey": "J13",
+   "title": "Déconnexion",
+   "priority": "moyenne",
+   "variant": "grounded",
+   "attempts": [
+    {
+     "attempt": 0,
+     "prompt_id": "gen-grounded-v3",
+     "format_ok": true,
+     "static_ok": true,
+     "executed": true,
+     "passed": true,
+     "error_kind": null,
+     "error": null,
+     "input_tokens": 3671,
+     "output_tokens": 901,
+     "latency_s": 17.40232290001586,
+     "assumptions": [
+      "Après la connexion, l'application redirige vers /products.",
+      "Le bouton \"Se déconnecter\" n'a pas de data‑testid, on utilise le rôle + nom.",
+      "Le message de déconnexion apparaît dans le DOM immédiatement après le clic."
+     ],
+     "robustness": 0.82,
+     "expect_count": 3,
+     "warnings": [],
+     "selectors": [
+      {
+       "method": "get_by_label",
+       "value": "E-mail",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 11
+      },
+      {
+       "method": "get_by_label",
+       "value": "Mot de passe",
+       "strategy": "label",
+       "weight": 0.85,
+       "line": 12
+      },
+      {
+       "method": "get_by_test_id",
+       "value": "login-submit",
+       "strategy": "test_id",
+       "weight": 1.0,
+       "line": 14
+      },
+      {
+       "method": "get_by_role",
+       "value": "button",
+       "strategy": "role",
+       "weight": 0.9,
+       "line": 18
+      },
+      {
+       "method": "get_by_text",
+       "value": "Vous êtes déconnecté.",
+       "strategy": "text",
+       "weight": 0.5,
+       "line": 20
+      }
+     ],
+     "static_errors": [],
+     "duration": 3.618
+    }
+   ],
+   "file": "test_J13.py",
+   "final_passed": true,
+   "first_try_passed": true,
+   "rounds_used": 0,
+   "wall_time_s": 23.27,
+   "has_code": true
+  }
+ ],
+ "llm_calls": [
+  {
+   "ts": "2026-12-05T17:10:27",
+   "step": "generate",
+   "journey": "J01",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": true,
+   "cache_key": "2ff3a852c9cf505e0145499414160a938e8652f1f6c9c24ab61f0409819c2458",
+   "input_tokens": 3422,
+   "output_tokens": 943,
+   "latency_s": 3.07,
+   "cost_usd": 0.02441
+  },
+  {
+   "ts": "2026-12-05T17:10:33",
+   "step": "generate",
+   "journey": "J02",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "26e21e59f4c15c4600743e7b6d85f2b5fd2853156d53be6b5add73be5c707d43",
+   "input_tokens": 1774,
+   "output_tokens": 825,
+   "latency_s": 2.34,
+   "cost_usd": 0.0177
+  },
+  {
+   "ts": "2026-12-05T17:10:38",
+   "step": "generate",
+   "journey": "J03",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "d0c25d2e8069530c3b296c4699676f1016253b7d8b989672024441f572a5c046",
+   "input_tokens": 1738,
+   "output_tokens": 976,
+   "latency_s": 2.58,
+   "cost_usd": 0.01985
+  },
+  {
+   "ts": "2026-12-05T17:10:44",
+   "step": "generate",
+   "journey": "J04",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "0cd889eaf46c5c0be200ac4d7c159c456ef4bf4fa8585255464bec30b6fcdc8c",
+   "input_tokens": 3130,
+   "output_tokens": 1244,
+   "latency_s": 3.27,
+   "cost_usd": 0.02805
+  },
+  {
+   "ts": "2026-12-05T17:11:22",
+   "step": "generate",
+   "journey": "J05",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "49f695d364df43b3c9bb0ab92febc2254f603eee3838d0a1dd36bc425548ec75",
+   "input_tokens": 3149,
+   "output_tokens": 2068,
+   "latency_s": 33.9,
+   "cost_usd": 0.04047
+  },
+  {
+   "ts": "2026-12-05T17:12:03",
+   "step": "fix",
+   "journey": "J05",
+   "prompt_id": "fix-v2",
+   "attempt": 1,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "20eb233a1c51f2c4819b3cd9b0dedae3e5b13259ba41e768b2138f57049ecfc9",
+   "input_tokens": 3557,
+   "output_tokens": 1691,
+   "latency_s": 28.11,
+   "cost_usd": 0.03604
+  },
+  {
+   "ts": "2026-12-05T17:12:42",
+   "step": "fix",
+   "journey": "J05",
+   "prompt_id": "fix-v2",
+   "attempt": 2,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "0b84ed0dd2fb5cbc42b4b6055eb323d940b172e180f6a286c816d0a2d41f046b",
+   "input_tokens": 3605,
+   "output_tokens": 1377,
+   "latency_s": 25.37,
+   "cost_usd": 0.03147
+  },
+  {
+   "ts": "2026-12-05T17:13:24",
+   "step": "generate",
+   "journey": "J06",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "a07b284d29ee2f96b1b290f25cd8b9225dfcfd8e229fdb42d6d02f9306b3c49b",
+   "input_tokens": 4027,
+   "output_tokens": 2141,
+   "latency_s": 28.91,
+   "cost_usd": 0.0442
+  },
+  {
+   "ts": "2026-12-05T17:14:07",
+   "step": "generate",
+   "journey": "J07",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "4af7a42002a858ccad78b4fa7a0f1e68d2c23702bddce18bdf144a24c5d85baf",
+   "input_tokens": 3714,
+   "output_tokens": 1710,
+   "latency_s": 37.26,
+   "cost_usd": 0.03679
+  },
+  {
+   "ts": "2026-12-05T17:14:49",
+   "step": "fix",
+   "journey": "J07",
+   "prompt_id": "fix-v2",
+   "attempt": 1,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "c5f5fb9d622b4b1e9a8353ca195490648cd2ffca036a476f8c11d0e0f3a5feea",
+   "input_tokens": 4086,
+   "output_tokens": 1050,
+   "latency_s": 26.6,
+   "cost_usd": 0.02801
+  },
+  {
+   "ts": "2026-12-05T17:15:20",
+   "step": "generate",
+   "journey": "J08",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "569d6fa2e0159dbfe7550e1fe45f24c239cb17c05d085a19baeea5746d0e66c3",
+   "input_tokens": 3889,
+   "output_tokens": 1595,
+   "latency_s": 25.26,
+   "cost_usd": 0.03559
+  },
+  {
+   "ts": "2026-12-05T17:16:04",
+   "step": "fix",
+   "journey": "J08",
+   "prompt_id": "fix-v2",
+   "attempt": 1,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "6ab6653c0ad29e8937d1a39394137d65411b6b1e29046fae31da21c42a6bdfb6",
+   "input_tokens": 4401,
+   "output_tokens": 1387,
+   "latency_s": 32.94,
+   "cost_usd": 0.03401
+  },
+  {
+   "ts": "2026-12-05T17:16:56",
+   "step": "generate",
+   "journey": "J09",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "38cc86a7d4d4e5861d8b545b28fd76e354f10cbb467a7af37366f90319d7ac03",
+   "input_tokens": 5219,
+   "output_tokens": 2135,
+   "latency_s": 46.57,
+   "cost_usd": 0.04768
+  },
+  {
+   "ts": "2026-12-05T17:17:35",
+   "step": "generate",
+   "journey": "J10",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "6ca369b87f5a06e232419e64b11d0e6990b90fd741d675d7b15be79abb3504fd",
+   "input_tokens": 5329,
+   "output_tokens": 1968,
+   "latency_s": 5.33,
+   "cost_usd": 0.04551
+  },
+  {
+   "ts": "2026-12-05T17:18:31",
+   "step": "fix",
+   "journey": "J10",
+   "prompt_id": "fix-v2",
+   "attempt": 1,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "05cdf61280d888208aa548edd2d29e9684b5f32e5f8d69ee4bbd218cfd483458",
+   "input_tokens": 5770,
+   "output_tokens": 1059,
+   "latency_s": 37.83,
+   "cost_usd": 0.0332
+  },
+  {
+   "ts": "2026-12-05T17:19:04",
+   "step": "generate",
+   "journey": "J11",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "dff7b2bc6abfa3d5c08815bb7a7f8f20e52f3c760dd8c5ea2955472097ac17d1",
+   "input_tokens": 3999,
+   "output_tokens": 1446,
+   "latency_s": 17.76,
+   "cost_usd": 0.03369
+  },
+  {
+   "ts": "2026-12-05T17:19:49",
+   "step": "generate",
+   "journey": "J12",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "b83f00be27e1437d893bfaf9bd73ec16dca183a8509e701c082d00c4245a3931",
+   "input_tokens": 5206,
+   "output_tokens": 3203,
+   "latency_s": 28.45,
+   "cost_usd": 0.06366
+  },
+  {
+   "ts": "2026-12-05T17:20:27",
+   "step": "generate",
+   "journey": "J13",
+   "prompt_id": "gen-grounded-v3",
+   "attempt": 0,
+   "provider": "openai_compat",
+   "model": "openai/gpt-oss-120b",
+   "cached": false,
+   "cache_key": "785697a8669ff65f0f653c8313fa8226bb487107278f42deb40766023f75c8a7",
+   "input_tokens": 3671,
+   "output_tokens": 901,
+   "latency_s": 17.4,
+   "cost_usd": 0.02453
+  }
+ ]
+}

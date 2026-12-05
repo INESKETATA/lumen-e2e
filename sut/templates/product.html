@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('products') }}">← {{ 'Retour au catalogue' if v2 else 'Retour aux produits' }}</a>
+<section class="card detail">
+  <span class="tag">{{ p.category }}</span>
+  <h1>{{ p.name }}</h1>
+  <p class="price big" data-testid="product-price">{{ p.price|tnd }}</p>
+  <p>{{ p.description }}</p>
+  <div class="buy">
+    <label for="qty">Quantité</label>
+    <input id="qty" type="number" min="1" max="10" value="1">
+    <button class="btn primary" id="add" data-testid="detail-add">{{ 'Ajouter à mon panier' if v2 else 'Ajouter au panier' }}</button>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('add').addEventListener('click',
+  () => addToCart({{ p.id }}, parseInt(document.getElementById('qty').value || '1', 10)));
+</script>
+{% endblock %}

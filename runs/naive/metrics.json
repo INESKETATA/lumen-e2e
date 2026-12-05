@@ -1,0 +1,274 @@
+{
+ "run": "naive",
+ "generation": {
+  "variant": "naive",
+  "model": "openai/gpt-oss-120b",
+  "provider": "openai_compat",
+  "feedback": false,
+  "journeys": 13,
+  "format_ok_first_pct": 84.6,
+  "static_ok_first_pct": 84.6,
+  "executable_first_pct": 0.0,
+  "executable_final_pct": 0.0,
+  "avg_rounds_used": 0.0,
+  "error_kinds": {
+   "runtime": 7,
+   "format": 2,
+   "collection": 4
+  },
+  "selector_strategies": {
+   "css_class": 6,
+   "text": 9,
+   "label": 2,
+   "role": 1,
+   "other": 14,
+   "css_attr": 2
+  },
+  "selector_count": 34,
+  "robustness_avg": 0.394,
+  "warnings": {
+   "Sélection par position (.nth/.first/.last)": 2
+  },
+  "expects_per_test": 3.1,
+  "cost": {
+   "calls": 13,
+   "input_tokens": 3957,
+   "output_tokens": 17228,
+   "latency_s": 57.3,
+   "cost_usd": 0.2703
+  },
+  "per_journey": [
+   {
+    "journey": "J01",
+    "title": "Connexion réussie",
+    "priority": "critique",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": 0.15,
+    "error_kinds": [
+     "runtime"
+    ]
+   },
+   {
+    "journey": "J02",
+    "title": "Connexion refusée (mot de passe incorrect)",
+    "priority": "haute",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": 0.775,
+    "error_kinds": [
+     "runtime"
+    ]
+   },
+   {
+    "journey": "J03",
+    "title": "Compte bloqué",
+    "priority": "moyenne",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": 0.15,
+    "error_kinds": [
+     "runtime"
+    ]
+   },
+   {
+    "journey": "J04",
+    "title": "Recherche d'un produit par mot-clé",
+    "priority": "haute",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": 0.3,
+    "error_kinds": [
+     "runtime"
+    ]
+   },
+   {
+    "journey": "J05",
+    "title": "Filtrer par catégorie et trier par prix",
+    "priority": "moyenne",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": 0.225,
+    "error_kinds": [
+     "runtime"
+    ]
+   },
+   {
+    "journey": "J06",
+    "title": "Ajouter un produit au panier depuis sa fiche avec une quantité",
+    "priority": "critique",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": null,
+    "error_kinds": [
+     "format"
+    ]
+   },
+   {
+    "journey": "J07",
+    "title": "Modifier la quantité dans le panier",
+    "priority": "haute",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": 0.3,
+    "error_kinds": [
+     "collection"
+    ]
+   },
+   {
+    "journey": "J08",
+    "title": "Retirer un article du panier",
+    "priority": "moyenne",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": 0.5,
+    "error_kinds": [
+     "collection"
+    ]
+   },
+   {
+    "journey": "J09",
+    "title": "Commande complète (parcours d'achat nominal)",
+    "priority": "critique",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": 0.25,
+    "error_kinds": [
+     "runtime"
+    ]
+   },
+   {
+    "journey": "J10",
+    "title": "Validation du formulaire de commande",
+    "priority": "haute",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": 0.5,
+    "error_kinds": [
+     "collection"
+    ]
+   },
+   {
+    "journey": "J11",
+    "title": "La commande exige une connexion",
+    "priority": "haute",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": null,
+    "error_kinds": [
+     "format"
+    ]
+   },
+   {
+    "journey": "J12",
+    "title": "Historique des commandes",
+    "priority": "moyenne",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": 0.317,
+    "error_kinds": [
+     "runtime"
+    ]
+   },
+   {
+    "journey": "J13",
+    "title": "Déconnexion",
+    "priority": "moyenne",
+    "first_try": false,
+    "final": false,
+    "rounds": 0,
+    "robustness": 0.567,
+    "error_kinds": [
+     "collection"
+    ]
+   }
+  ]
+ },
+ "stability": {
+  "runs": 2,
+  "tests": 11,
+  "flaky": [],
+  "flaky_pct": 0.0,
+  "stable_pass_pct": 0.0,
+  "journey_coverage_pct": 0.0,
+  "journeys_covered": [],
+  "route_coverage_pct": 28.6,
+  "routes_missing": [
+   "POST /logout",
+   "GET /product/<int:pid>",
+   "POST /api/cart",
+   "GET /cart",
+   "POST /cart/update/<int:pid>",
+   "POST /cart/remove/<int:pid>",
+   "GET /checkout",
+   "POST /checkout",
+   "GET /order/<int:oid>",
+   "GET /orders"
+  ],
+  "avg_test_duration_s": 8.35,
+  "outcomes": {
+   "test_J01.py": [
+    "failed",
+    "failed"
+   ],
+   "test_J02.py": [
+    "failed",
+    "failed"
+   ],
+   "test_J03.py": [
+    "failed",
+    "failed"
+   ],
+   "test_J04.py": [
+    "failed",
+    "failed"
+   ],
+   "test_J05.py": [
+    "failed",
+    "failed"
+   ],
+   "test_J07.py": [
+    "error",
+    "error"
+   ],
+   "test_J08.py": [
+    "error",
+    "error"
+   ],
+   "test_J09.py": [
+    "failed",
+    "failed"
+   ],
+   "test_J10.py": [
+    "error",
+    "error"
+   ],
+   "test_J12.py": [
+    "failed",
+    "failed"
+   ],
+   "test_J13.py": [
+    "error",
+    "error"
+   ]
+  }
+ },
+ "effort": {
+  "manual_minutes_estimated": 156,
+  "ai_minutes": 4.3,
+  "correction_minutes": 15,
+  "notes": "Valeurs d'exemple : remplacez-les par vos propres mesures."
+ }
+}

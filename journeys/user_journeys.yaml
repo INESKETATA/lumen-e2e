@@ -1,0 +1,151 @@
+# Parcours utilisateurs de référence de NovaShop.
+# C'est le dénominateur de la métrique « couverture des parcours » :
+# un parcours est couvert s'il existe au moins un test généré, exécutable et vert qui le cible.
+app: NovaShop
+accounts:
+  valid: {email: alice@novashop.test, password: "Password123!", name: "Alice Ben Salah"}
+  locked: {email: locked@novashop.test, password: "Password123!"}
+
+journeys:
+  - id: J01
+    title: Connexion réussie
+    priority: critique
+    pages: [login, products]
+    steps:
+      - Ouvrir la page de connexion
+      - Saisir l'e-mail et le mot de passe valides d'Alice
+      - Valider le formulaire
+    expected:
+      - L'utilisateur est redirigé vers le catalogue
+      - Le nom « Alice Ben Salah » est affiché dans l'en-tête
+
+  - id: J02
+    title: Connexion refusée (mot de passe incorrect)
+    priority: haute
+    pages: [login, login_error]
+    steps:
+      - Ouvrir la page de connexion
+      - Saisir l'e-mail d'Alice et un mauvais mot de passe
+      - Valider
+    expected:
+      - Un message d'erreur « Identifiants incorrects. » est affiché
+      - L'utilisateur reste sur la page de connexion
+
+  - id: J03
+    title: Compte bloqué
+    priority: moyenne
+    pages: [login, login_error]
+    steps:
+      - Se connecter avec le compte bloqué
+    expected:
+      - Le message « Ce compte est bloqué. Contactez le support. » est affiché
+
+  - id: J04
+    title: Recherche d'un produit par mot-clé
+    priority: haute
+    pages: [products]
+    steps:
+      - Ouvrir le catalogue
+      - Rechercher « casque »
+    expected:
+      - Exactement 1 produit est affiché
+      - Le produit affiché est « Casque audio Studio X »
+
+  - id: J05
+    title: Filtrer par catégorie et trier par prix
+    priority: moyenne
+    pages: [products]
+    steps:
+      - Ouvrir le catalogue
+      - Choisir la catégorie « Audio » et le tri « Prix croissant »
+    expected:
+      - 4 produits sont affichés
+      - Le premier produit est « Écouteurs sans fil Buds » (le moins cher de la catégorie)
+
+  - id: J06
+    title: Ajouter un produit au panier depuis sa fiche avec une quantité
+    priority: critique
+    pages: [products, product_detail, cart_filled]
+    steps:
+      - Ouvrir la fiche du produit « Clavier mécanique K2 » depuis le catalogue
+      - Saisir la quantité 2 et ajouter au panier
+      - Ouvrir le panier
+    expected:
+      - Une confirmation d'ajout est affichée
+      - Le compteur du panier indique 2
+      - Le total du panier est de 498,00 TND
+
+  - id: J07
+    title: Modifier la quantité dans le panier
+    priority: haute
+    pages: [products, cart_filled]
+    steps:
+      - Ajouter « Souris ergonomique M5 » au panier depuis le catalogue
+      - Ouvrir le panier et passer la quantité à 3
+    expected:
+      - Le sous-total de la ligne est de 357,00 TND
+      - Le total du panier est de 357,00 TND
+
+  - id: J08
+    title: Retirer un article du panier
+    priority: moyenne
+    pages: [products, cart_filled, cart_empty]
+    steps:
+      - Ajouter « Lampe de bureau LED » au panier
+      - Ouvrir le panier et retirer l'article
+    expected:
+      - Le message « Votre panier est vide. » est affiché
+
+  - id: J09
+    title: Commande complète (parcours d'achat nominal)
+    priority: critique
+    pages: [login, products, product_detail, cart_filled, checkout, checkout_payment, confirmation]
+    steps:
+      - Se connecter avec Alice
+      - Ajouter « Enceinte portable Wave » au panier en quantité 2
+      - Passer la commande avec une adresse valide à Tunis (code postal 1000) et la carte 4111 1111 1111 1111, expiration 12/29, CVV 123
+    expected:
+      - Une page de confirmation affiche un numéro de commande (format #NNNN)
+      - Le montant payé est de 598,00 TND
+
+  - id: J10
+    title: Validation du formulaire de commande
+    priority: haute
+    pages: [login, products, cart_filled, checkout, checkout_errors]
+    steps:
+      - Se connecter, ajouter un produit au panier et aller au formulaire de commande
+      - Saisir un code postal « 12A » et valider
+    expected:
+      - Le message « Le code postal doit contenir 4 chiffres. » est affiché
+      - Aucune commande n'est créée (l'utilisateur reste sur le formulaire)
+
+  - id: J11
+    title: La commande exige une connexion
+    priority: haute
+    pages: [products, cart_filled, login_redirect]
+    steps:
+      - Sans être connecté, ajouter un produit au panier
+      - Ouvrir le panier et lancer la commande
+    expected:
+      - L'utilisateur est redirigé vers la page de connexion
+      - Le message « Veuillez vous connecter pour continuer. » est affiché
+
+  - id: J12
+    title: Historique des commandes
+    priority: moyenne
+    pages: [login, products, cart_filled, checkout, checkout_payment, confirmation, orders]
+    steps:
+      - Se connecter, passer une commande complète
+      - Ouvrir l'historique des commandes
+    expected:
+      - La commande passée apparaît dans l'historique avec le même numéro
+
+  - id: J13
+    title: Déconnexion
+    priority: moyenne
+    pages: [login, products, logged_out]
+    steps:
+      - Se connecter puis se déconnecter
+    expected:
+      - Le message « Vous êtes déconnecté. » est affiché
+      - L'utilisateur est sur la page de connexion

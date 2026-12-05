@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------------------
+# Configuration du pipeline Lumen E2E
+# ---------------------------------------------------------------------------
+llm:
+  # Fournisseur : anthropic | openai | gemini | ollama | openai_compat | manual | replay
+  #  - manual     : sans clé API — le prompt est écrit dans cache/pending/, vous collez la réponse d'un chat
+  #  - replay     : rejoue les réponses enregistrées dans cache/llm (démo hors ligne, CI)
+  #  - ollama     : modèle local (http://localhost:11434), aucune clé nécessaire
+  #  - openai_compat : tout serveur compatible OpenAI (Groq, Mistral, OpenRouter, LM Studio...)
+  provider: replay
+  model: demo-cassettes          # ex. claude-sonnet-5-5, qwen2.5-coder:14b, gpt-4.1-mini...
+  base_url: null                 # requis pour openai_compat (ex. https://api.groq.com/openai/v1)
+  api_key_env: null              # variable d'environnement de la clé (défaut selon fournisseur)
+  temperature: 0.2
+  max_tokens: 4000
+  timeout_s: 180
+  # Mode de cache : live (toujours appeler) | cached (réutiliser si présent) | replay (cache uniquement)
+  cache_mode: cached
+
+# Prix indicatifs (USD / million de tokens) pour estimer le coût. À mettre à jour selon votre modèle.
+pricing:
+  default: {input: 3.0, output: 15.0}
+  demo-cassettes: {input: 3.0, output: 15.0}
+  qwen2.5-coder:14b: {input: 0.0, output: 0.0}
+
+sut:
+  host: 127.0.0.1
+  port: 5055
+  latency_ms: [150, 900]         # latence aléatoire des appels asynchrones (révèle l'instabilité)
+
+generation:
+  variant: grounded              # grounded (DOM + règles + exemple) | naive (ligne de base)
+  max_feedback_rounds: 2         # corrections automatiques après erreur statique / échec d'exécution
+  journeys_file: journeys/user_journeys.yaml
+
+healing:
+  max_rounds: 2
+  give_changelog: false          # true = l'IA reçoit le CHANGELOG (scénario « notes de version »)
+
+evaluation:
+  flakiness_runs: 3              # nombre d'exécutions répétées pour mesurer l'instabilité
+  # Routes « interface » de référence pour la couverture des pages visitées
+  ui_routes:
+    - GET /login
+    - POST /login
+    - POST /logout
+    - GET /products
+    - GET /api/products
+    - GET /product/<int:pid>
+    - POST /api/cart
+    - GET /cart
+    - POST /cart/update/<int:pid>
+    - POST /cart/remove/<int:pid>
+    - GET /checkout
+    - POST /checkout
+    - GET /order/<int:oid>
+    - GET /orders
+
+playwright:
+  browser: chromium
+  expect_timeout_ms: 7000
+  action_timeout_ms: 10000
